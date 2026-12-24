@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The found shelf, 2031</title>
+<meta name="claude:search" content="A quiet browser game set in a rustic lost property room a few years from now. Letters arrive describing lost things only by what they did. The player picks an unnamed object from an oak cabinet, turns it around, tries it and sends it home, then keeps the ones they would want. Photoreal 3D renders, warm wood and handwriting. A cosy matching puzzle.">
+<meta name="description" content="A quiet game about sending lost things home. The year is 2031 and nothing on the shelf has a name on it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=EB+Garamond:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>The found shelf, 2031</h1>
+  <p>Letters come in from people who lost something. Work out which one is theirs and send it home.</p>
+  <button id="sound" class="quiet" aria-pressed="true">Sound on</button>
+</header>
+<main id="room">
+  <section id="letter" aria-live="polite" aria-label="The letter"></section>
+  <section id="cabinet" aria-label="The shelf">
+    <picture>
+      <source media="(max-width:640px)" srcset="img/tall.webp" width="1200" height="1770">
+      <img src="img/wide.webp" width="2200" height="1086" alt="An oak cabinet of numbered cubbyholes, each holding one lost object">
+    </picture>
+    <div id="dusk"></div>
+    <div id="cubbies"></div>
+  </section>
+</main>
+<section id="end" hidden></section>
+<footer>The objects are 3D renders of things that don't exist quite like this yet. Nothing here is for sale.</footer>
+
+<dialog id="bench" aria-label="A closer look">
+  <div class="view"><canvas id="view" width="880" height="880" tabindex="0" role="img"></canvas><span id="turn">Drag to turn it</span></div>
+  <div class="side">
+    <h2 id="no"></h2>
+    <p id="found"></p>
+    <p id="tried" aria-live="polite"></p>
+    <button id="try" class="line"></button>
+    <blockquote id="recall"></blockquote>
+    <div class="row"><button id="give" class="main"></button><button id="back" class="line">Put it back</button></div>
+  </div>
+</dialog>
+
+<dialog id="card" aria-labelledby="cardname">
+  <img id="photo" alt="" width="1040" height="780">
+  <div class="msg">
+    <h2 id="cardname"></h2>
+    <p id="cardtext"></p>
+    <div class="row"><button id="next" class="main">Next letter</button><button id="keep" class="line" aria-pressed="false">I'd want one of these</button></div>
+  </div>
+</dialog>
+<script src="game.js"></script>
+</body>
+</html>
