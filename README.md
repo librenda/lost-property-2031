@@ -12,7 +12,9 @@ It works on phones and computers, with nothing to install.
 |---|---|
 | ![Turning an object around on the bench](screenshots/bench.jpg) | ![A postcard from a year later](screenshots/card.jpg) |
 
-## Two versions
+## The games
+
+A new one is added regularly, and the earlier ones stay as they were.
 
 - **[The found shelf](https://librenda.github.io/lost-property-2031/v2/)** (`v2/`): realistic objects you can turn around and try.
 - **[The first version](https://librenda.github.io/lost-property-2031/v1/)** (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
