@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One small suitcase, version 2</title>
+<meta name="claude:search" content="A packing game that teaches a real habit: which bag each thing belongs in when you travel. Pack three bags (on you, day bag, suitcase) and a note on the door, then live the travel day and remember where you put everything. Ends with a real packing list you can fill in, tick off, copy and print. Photoreal 3D renders of bags laid on a striped bedspread. For forgetful packers, carry-on and checked luggage rules, last-minute morning items.">
+<meta name="description" content="Pack three bags, live the travel day, and leave with a real packing list you can use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="floor"></div>
+<header>
+  <h1>One small suitcase <span>version 2</span></h1>
+  <nav id="trips" aria-label="Trips"></nav>
+  <div class="tools"><button id="mylist" class="paper">My packing list</button><button id="sound" class="plain">Sound on</button></div>
+</header>
+<main id="play">
+  <section id="bags" aria-label="Your bags"></section>
+  <section id="ticket" aria-label="The trip"></section>
+  <section id="things">
+    <div id="info" aria-live="polite"></div>
+    <div id="tray" aria-label="Things to pack"></div>
+  </section>
+</main>
+<main id="list" hidden></main>
+<footer>The objects are 3D renders, and some of them don't exist yet. Nothing here is for sale.</footer>
+<dialog id="card" aria-labelledby="cardname"><h2 id="cardname"></h2><div id="cardbody"></div><div class="row" id="cardbuttons"></div></dialog>
+<script src="trips.js"></script>
+<script src="list.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

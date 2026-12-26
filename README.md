@@ -16,9 +16,17 @@ It works on phones and computers, with nothing to install.
 
 A new one is added regularly, and the earlier ones stay as they were.
 
+- **[One small suitcase, version 2](https://librenda.github.io/lost-property-2031/v4/)** (`v4/`): which bag does each thing belong in? Pack, live the travel day, and take a real packing list with you.
 - **[One small suitcase](https://librenda.github.io/lost-property-2031/v3/)** (`v3/`): a packing puzzle. Work out what each trip needs, keep it charged, and make it fit.
 - **[The found shelf](https://librenda.github.io/lost-property-2031/v2/)** (`v2/`): realistic objects you can turn around and try.
 - **[The first version](https://librenda.github.io/lost-property-2031/v1/)** (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
+
+## How to play one small suitcase, version 2
+
+- Put each thing on you, in the day bag, in the suitcase, or on the note for the front door.
+- The bags close and the day begins. When someone asks for something, say where it is.
+- Each trip teaches one habit, and shows where the time went.
+- "My packing list" makes a real list for a real trip. Tick it off, copy it or print it.
 
 ## How to play one small suitcase
 
