@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One small suitcase</title>
+<meta name="claude:search" content="A cosy packing puzzle set a few years from now. Each traveller sends a letter about where they are going, and the player works out which everyday things would help, keeps them charged and fits them all into one leather suitcase. Photoreal 3D renders seen from above on painted floorboards. Inventory packing, logic and deduction, with endless made-up trips.">
+<meta name="description" content="A cosy packing puzzle set a few years from now. One suitcase, too many good things.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="floor"></div>
+<header>
+  <h1>One small suitcase</h1>
+  <nav id="trips" aria-label="Trips"></nav>
+  <button id="sound" class="plain">Sound on</button>
+</header>
+<main id="play">
+  <section id="ticket" aria-label="The trip"></section>
+  <section id="middle" aria-label="The suitcase">
+    <div id="bag"><img id="case" alt="An open leather suitcase with a quilted linen lining"><div id="cells"></div><div id="inside"></div></div>
+    <div class="row"><button id="close" class="main">Close the suitcase</button><button id="empty" class="paper">Take everything out</button><button id="hint" class="paper" hidden>Ask for a hint</button></div>
+  </section>
+  <section id="things" aria-label="Things to pack">
+    <div id="info" aria-live="polite"></div>
+    <div id="tray"></div>
+  </section>
+</main>
+<section id="end" hidden></section>
+<footer>The objects are 3D renders of things that don't exist quite like this yet. Nothing here is for sale.</footer>
+<dialog id="card" aria-labelledby="cardname">
+  <canvas id="photo" width="1200" height="800" role="img" aria-label="A photograph of the suitcase as you packed it"></canvas>
+  <div class="msg"><h2 id="cardname"></h2><ul id="lines"></ul><p id="room"></p><div class="row" id="cardbuttons"></div></div>
+</dialog>
+<script src="trips.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

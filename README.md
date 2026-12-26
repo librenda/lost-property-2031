@@ -16,8 +16,16 @@ It works on phones and computers, with nothing to install.
 
 A new one is added regularly, and the earlier ones stay as they were.
 
+- **[One small suitcase](https://librenda.github.io/lost-property-2031/v3/)** (`v3/`): a packing puzzle. Work out what each trip needs, keep it charged, and make it fit.
 - **[The found shelf](https://librenda.github.io/lost-property-2031/v2/)** (`v2/`): realistic objects you can turn around and try.
 - **[The first version](https://librenda.github.io/lost-property-2031/v1/)** (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
+
+## How to play one small suitcase
+
+- Read the letter. It says what the trip is like, never what to bring.
+- Drag things into the suitcase. Tap one to read what it does, and turn it with the button or the R key.
+- Some things run out of charge. Count the nights, and look at the weather.
+- Close the suitcase to find out how the trip went. After six trips, the game makes up new ones.
 
 ## How to play the found shelf
 
