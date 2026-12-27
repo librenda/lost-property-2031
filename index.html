@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lost property, 2031</title>
-<meta name="description" content="Small browser games about everyday things from a few years ahead. A new one each day.">
+<meta name="description" content="Small browser games about everyday things from a few years ahead. Something new each day.">
 <meta property="og:title" content="Lost property, 2031"><meta property="og:description" content="A game about sending lost things home, set a few years from now."><meta property="og:image" content="https://librenda.github.io/lost-property-2031/screenshots/shelf.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -10,22 +10,29 @@ body{margin:0;background:#1d140d;color:#f1e4cb;font:19px/1.45 "EB Garamond",Geor
 main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
 h1,h2{font-weight:500;line-height:1.08;margin:0}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px}
 p{margin:8px 0 0;color:#d3c09f;max-width:62ch}
-#games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;margin-top:28px;align-items:start}#games a:first-child{grid-column:span 2}#games img{aspect-ratio:16/9;object-fit:cover}#games a:not(:first-child) h2{font-size:25px}
+#games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;margin-top:28px;align-items:start}#games article:first-child{grid-column:span 2;grid-row:span 2}#games img{aspect-ratio:16/9;object-fit:cover}#games article:not(:first-child) h2{font-size:25px}
 a{color:inherit;text-decoration:none;display:block}a:hover h2,a:focus-visible h2{text-decoration:underline;text-decoration-color:#d9a648;text-underline-offset:5px}a:focus-visible{outline:3px solid #d9a648;outline-offset:6px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pick select,.go{font:inherit;font-size:18px;min-height:44px;border-radius:5px}.pick select{color:inherit;background:#2c2018;border:1px solid #6b5238;padding:0 10px}.go{display:flex;align-items:center;background:#d9a648;color:#22150a;font-weight:600;padding:0 18px}.go:hover{background:#ebbb62}
 img{display:block;width:100%;height:auto;border-radius:5px;margin-bottom:14px}
-@media(max-width:760px){#games{grid-template-columns:minmax(0,1fr)}#games a:first-child{grid-column:auto}}
+@media(max-width:760px){#games{grid-template-columns:minmax(0,1fr)}#games article:first-child{grid-column:auto;grid-row:auto}}
 </style></head><body><main>
-<h1>Lost property, 2031</h1><p>Small games about everyday things from a few years ahead. Nobody says what they are called, only what they do. A new game joins the shelf each day.</p>
+<h1>Lost property, 2031</h1><p>Small games about everyday things from a few years ahead. Nobody says what they are called, only what they do. There’s something new every day, and every older version is still here to play.</p>
 <div id="games"></div>
-<noscript><p><a href="v2/">Play the found shelf</a> <a href="v1/">Play the first version</a></p></noscript>
+<noscript><p><a href="v2/e2/">Lost property</a> <a href="v5/">The mending table</a> <a href="v4/">One small suitcase</a></p></noscript>
 </main>
 <script src="games.js"></script>
 <script>
 const box = document.getElementById('games');
 GAMES.forEach((g, i) => {
-  const a = document.createElement('a'), img = document.createElement('img'), h = document.createElement('h2'), p = document.createElement('p');
-  a.href = g.dir + '/'; img.src = g.img; img.alt = g.alt; if (i > 2) img.loading = 'lazy';
-  h.textContent = 'Play ' + g.name[0].toLowerCase() + g.name.slice(1); p.textContent = (i === 0 ? 'Newest. ' : '') + g.about;
-  a.append(img, h, p); box.append(a);
+  const v = g.versions[0], d = document.createElement('article'), a = document.createElement('a'), img = document.createElement('img'), h = document.createElement('h2'), p = document.createElement('p');
+  a.href = v.dir + '/'; img.src = v.img; img.alt = v.alt; if (i > 2) img.loading = 'lazy';
+  h.textContent = g.name; p.textContent = g.about; a.append(img, h, p); d.append(a);
+  if (g.versions.length > 1) {
+    const l = document.createElement('p'), s = document.createElement('select'), go = document.createElement('a'); l.className = 'pick'; s.setAttribute('aria-label', 'Version of ' + g.name);
+    g.versions.forEach((x, n) => { const o = document.createElement('option'); o.value = x.dir; o.textContent = `Version ${x.n}${n ? '' : ' (newest)'}`; s.append(o); });
+    const show = () => { const x = g.versions.find(x => x.dir === s.value); a.href = go.href = x.dir + '/'; go.textContent = 'Play version ' + x.n; img.src = x.img; img.alt = x.alt; p.textContent = x === g.versions[0] ? g.about : x.what; };
+    go.className = 'go'; s.onchange = show; l.append(s, go); d.append(l); show(); addEventListener('pageshow', show);
+  } else { const l = document.createElement('p'), go = document.createElement('a'); l.className = 'pick'; go.className = 'go'; go.href = v.dir + '/'; go.textContent = 'Play'; l.append(go); d.append(l); }
+  box.append(d);
 });
 </script></body></html>

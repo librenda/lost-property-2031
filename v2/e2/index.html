@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A week at the found shelf</title>
+<meta name="description" content="Run a lost property window for seven days. Work out what belongs to whom, who is lying, and who could use the things nobody comes for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>A week at the found shelf</h1>
+  <p id="when"></p>
+  <dl id="purse"><div><dt>Coins</dt><dd id="coins"></dd></div><div><dt>Trust</dt><dd id="trust"></dd></div></dl>
+  <div class="tools"><button id="townbtn">The town</button><button id="sound"></button></div>
+</header>
+<main>
+  <section id="front">
+    <div id="hatch"><canvas id="glass" width="660" height="440" aria-hidden="true"></canvas><img src="img/hatch.webp" alt="" width="1240" height="860"><div id="inuse"></div><div id="queue" aria-hidden="true"></div></div>
+    <div id="talk" aria-live="polite"></div>
+  </section>
+  <section id="store">
+    <div id="cabinet" role="group" aria-label="The shelf"><picture><source media="(max-width:640px)" srcset="img/tall_empty.webp" width="1200" height="1770"><img src="img/wide_empty.webp" width="2200" height="1086" alt=""></picture><div id="holes"></div></div>
+    <div id="ledger"></div>
+  </section>
+</main>
+<section id="end" hidden></section>
+<footer>The objects are 3D renders of things that don't exist quite like this yet. Nothing here is for sale.</footer>
+<dialog id="look" aria-labelledby="lookname"><div class="view"><img id="pic" alt=""><div id="loupe"></div></div><div class="side" id="lookside"></div></dialog>
+<dialog id="town" aria-labelledby="townname"><div id="townin"></div></dialog>
+<script src="words.js"></script><script src="week.js"></script><script src="glass.js"></script><script src="game.js"></script><script src="../../games.js"></script><script src="../../versions.js"></script>
+</body>
+</html>

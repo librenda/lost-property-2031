@@ -14,13 +14,31 @@ It works on phones and computers, with nothing to install.
 
 ## The games
 
-A new one is added regularly, and the earlier ones stay as they were.
+There's something new every day: a new game, a better version of an older one, or both. Every version stays playable. Pick one from the menu at the top of any game, or on the [start page](https://librenda.github.io/lost-property-2031/).
 
-- **[The mending table](https://librenda.github.io/lost-property-2031/v5/)** (`v5/`): open up broken things, find the fault and mend it.
-- **[One small suitcase, version 2](https://librenda.github.io/lost-property-2031/v4/)** (`v4/`): which bag does each thing belong in? Pack, live the travel day, and take a real packing list with you.
-- **[One small suitcase](https://librenda.github.io/lost-property-2031/v3/)** (`v3/`): a packing puzzle. Work out what each trip needs, keep it charged, and make it fit.
-- **[The found shelf](https://librenda.github.io/lost-property-2031/v2/)** (`v2/`): realistic objects you can turn around and try.
-- **[The first version](https://librenda.github.io/lost-property-2031/v1/)** (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
+- **Lost property**
+  - Version 3, [A week at the found shelf](https://librenda.github.io/lost-property-2031/v2/e2/) (`v2/e2/`): run the window for a week, spot the chancers, and give away what nobody comes for.
+  - Version 2, [The found shelf](https://librenda.github.io/lost-property-2031/v2/) (`v2/`): realistic objects you can turn around and try.
+  - Version 1, [The first version](https://librenda.github.io/lost-property-2031/v1/) (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
+- **The mending table**
+  - Version 1, [The mending table](https://librenda.github.io/lost-property-2031/v5/) (`v5/`): open up broken things, find the fault and mend it.
+- **One small suitcase**
+  - Version 2, [Which bag does it go in?](https://librenda.github.io/lost-property-2031/v4/) (`v4/`): pack, live the travel day, and take a real packing list with you.
+  - Version 1, [One small suitcase](https://librenda.github.io/lost-property-2031/v3/) (`v3/`): work out what each trip needs, keep it charged, and make it fit.
+
+### Going back to an older version
+
+You don't need to change anything to play an older version. Use the menu.
+
+If you want the whole site as it was, each release has a [tag](https://github.com/librenda/lost-property-2031/tags). Each version's folder and its line in `games.js` arrive in the same commit, so an older copy of the site only lists the versions it has.
+
+## How to play a week at the found shelf
+
+- Each morning you have time for a few closer looks. Turn a thing over to see its mark, or try it to see what it remembers.
+- People tell you what a thing did for them, never what it's called. Ask questions, compare the answers with your list, then hand the right thing over. Some people aren't telling the truth.
+- Until its owner comes, you can use a thing on the counter. Each kind helps in its own way, so giving it back costs you something.
+- After three nights a thing can be given away. Give it to the person it suits, and its help stays with you.
+- What you decide comes back later in the week, and in how the town looks a year on.
 
 ## How to play the mending table
 
