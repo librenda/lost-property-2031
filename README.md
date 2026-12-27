@@ -16,10 +16,18 @@ It works on phones and computers, with nothing to install.
 
 A new one is added regularly, and the earlier ones stay as they were.
 
+- **[The mending table](https://librenda.github.io/lost-property-2031/v5/)** (`v5/`): open up broken things, find the fault and mend it.
 - **[One small suitcase, version 2](https://librenda.github.io/lost-property-2031/v4/)** (`v4/`): which bag does each thing belong in? Pack, live the travel day, and take a real packing list with you.
 - **[One small suitcase](https://librenda.github.io/lost-property-2031/v3/)** (`v3/`): a packing puzzle. Work out what each trip needs, keep it charged, and make it fit.
 - **[The found shelf](https://librenda.github.io/lost-property-2031/v2/)** (`v2/`): realistic objects you can turn around and try.
 - **[The first version](https://librenda.github.io/lost-property-2031/v1/)** (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
+
+## How to play the mending table
+
+- Read what the owner says, then undo the screws.
+- Touch a gold dot to see if power gets that far. The fault is between the last dot that lights and the first that doesn't.
+- Tap a part to look underneath, then clean it, solder it or swap it. Put the lid back and try it.
+- "Mend something real" gives you a short list of things to try on something of your own.
 
 ## How to play one small suitcase, version 2
 
