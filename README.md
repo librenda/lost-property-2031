@@ -30,7 +30,7 @@ There's something new every day: a new game, a better version of an older one, o
 
 You don't need to change anything to play an older version. Use the menu.
 
-If you want the whole site as it was, each release has a [tag](https://github.com/librenda/lost-property-2031/tags). Each version's folder and its line in `games.js` arrive in the same commit, so an older copy of the site only lists the versions it has.
+If you want the whole site as it was, each version has its own entry in the [history](https://github.com/librenda/lost-property-2031/commits/main). Each version's folder and its line in `games.js` arrive in the same commit, so an older copy of the site only lists the versions it has.
 
 ## How to play a week at the found shelf
 
