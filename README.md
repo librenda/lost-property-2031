@@ -30,6 +30,10 @@ There's something new every day: a new game, a better version of an older one, o
 
 Every version has [a page that gives the reason for each change](https://librenda.github.io/lost-property-2031/why.html), what the research says, and which changes wouldn't pass today.
 
+### Comparing A and B
+
+Where a version has changes that wouldn't pass, there's a B version without them. [Play both and keep notes](https://librenda.github.io/lost-property-2031/compare.html). The A versions are the originals and haven't been touched.
+
 ### Going back to an older version
 
 You don't need to change anything to play an older version. Use the menu.

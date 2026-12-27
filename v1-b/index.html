@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost property, 2031</title>
+<meta name="claude:search" content="A small browser game set at a lost property window a few years in the future. Visitors describe the things they lost only by what they do, and you pick the right unbranded object from the shelf. Each return shows a postcard of how everyday life has changed. Plum and wood counter, hand-drawn objects, a designer's notes panel listing the product idea behind each object.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2e1824;--wall:#3d2130;--wood:#a8663a;--wood2:#7d4524;--paper:#f6eedd;--ink:#f7ecef;--soft:#d9bfc9;--lamp:#ffcf5a;--card:#4a2a3a;--bad:#ff8f7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}
+h2{font-size:clamp(26px,4vw,36px)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+header p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.window{position:relative;border-radius:18px 18px 6px 6px;overflow:hidden;background:linear-gradient(#5b3348,#3a1f2d);padding:18px 18px 0;display:flex;flex-direction:column;min-height:420px}
+.window::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(255,207,90,.28),transparent 60%);pointer-events:none}
+.sign{align-self:center;background:var(--paper);color:#3a1f2d;font-family:"Young Serif",serif;padding:4px 14px;border-radius:4px;font-size:15px;position:relative}
+.bubble{position:relative;background:var(--paper);color:#2b1620;border-radius:14px;padding:14px 16px;margin:16px 0 10px;font-size:17px;min-height:110px}
+.bubble::after{content:"";position:absolute;left:46%;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--paper)}
+.bubble b{display:block;font-size:14px;color:#8a4b62;margin-bottom:2px}
+.bubble .extra{margin-top:8px;color:#7d3a2a}
+.visitor{flex:1;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.visitor svg{width:min(240px,70%);height:auto;display:block}
+.counter{height:34px;background:linear-gradient(var(--wood),var(--wood2));margin:0 -18px;box-shadow:0 -4px 0 #c98450 inset}
+.shelf{background:var(--wall);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.shelf h3{font-size:20px}
+.shelf .hint{color:var(--soft);margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.grid button{all:unset;cursor:pointer;background:var(--card);border-radius:12px;padding:8px 8px 10px;text-align:center;border-bottom:6px solid var(--wood2);transition:transform .15s}
+.grid button:hover{transform:translateY(-2px)}
+.grid button:focus-visible,.btn:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.grid button[aria-pressed=true]{background:#6a3c53;box-shadow:0 0 0 3px var(--lamp)}
+.grid button.gone{opacity:.25;pointer-events:none}
+.grid svg{width:100%;height:auto;aspect-ratio:1;display:block}
+.grid span{display:block;font-size:13px;color:var(--soft)}
+.inspect{background:var(--paper);color:#2b1620;border-radius:14px;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.inspect svg{width:120px;height:120px;background:#ecdcc4;border-radius:10px}
+.inspect h4{margin:0 0 4px;font-size:15px;color:#8a4b62;font-weight:700}
+.inspect p{margin:0 0 10px}
+@media(max-width:460px){.inspect{grid-template-columns:minmax(0,1fr)}.inspect svg{width:100%;height:auto}}
+.btn{all:unset;cursor:pointer;display:inline-block;background:#3a1f2d;color:var(--paper);padding:11px 18px;border-radius:999px;font-weight:700;min-height:22px}
+.btn.alt{background:transparent;color:inherit;box-shadow:0 0 0 2px currentColor inset}
+.progress{display:flex;gap:6px;flex-wrap:wrap}
+.progress i{width:26px;height:8px;border-radius:4px;background:#6a3c53}
+.progress i.on{background:var(--lamp)}
+.post{position:fixed;inset:0;background:rgba(20,8,14,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.post.show{display:flex}
+.card{background:var(--paper);color:#2b1620;max-width:520px;width:100%;border-radius:10px;padding:22px;transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card .stamp{float:right;border:2px dashed #b4495f;color:#b4495f;padding:4px 8px;border-radius:4px;font-size:13px;transform:rotate(6deg);margin:0 0 8px 10px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{margin:0 0 14px;font-size:17px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Lost property, 2031</h1>
+<p>People describe what they lost by what it does. Find it on the shelf, look it over, and hand it back.</p>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap stage">
+  <section class="window" aria-label="The window">
+    <div class="sign">Lost property · Platform 4</div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <div class="visitor" id="visitor"></div>
+    <div class="counter"></div>
+  </section>
+  <section class="shelf" aria-label="The shelf">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+      <h3>The shelf</h3>
+      <div class="progress" id="progress" aria-label="Visitors served"></div>
+    </div>
+    <p class="hint">Nothing here has a name on it. Tap a tag to look closer.</p>
+    <div class="grid" id="grid"></div>
+    <div class="inspect" id="inspect"></div>
+  </section>
+</div></main>
+
+<div class="post" id="post" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="card"><span class="stamp" id="stamp">Returned</span><h3 id="postTitle"></h3><p id="postText"></p><button class="btn" id="next">Next visitor</button></div>
+</div>
+
+<script>
+{
+const S={
+ reader:`<rect x="26" y="12" width="48" height="66" rx="6" fill="#e9e6df" stroke="#3a2a30" stroke-width="2"/><rect x="31" y="18" width="38" height="50" rx="2" fill="#d7d3c8"/><g stroke="#8d877c" stroke-width="2"><line x1="35" y1="26" x2="65" y2="26"/><line x1="35" y1="32" x2="62" y2="32"/><line x1="35" y1="38" x2="65" y2="38"/><line x1="35" y1="44" x2="58" y2="44"/></g><rect x="32" y="80" width="36" height="10" rx="3" fill="#ffcf5a" stroke="#3a2a30" stroke-width="2"/><path d="M50 72v5" stroke="#3a2a30" stroke-width="2" stroke-dasharray="2 2"/><rect x="45" y="73" width="10" height="4" rx="1" fill="#5d8fc4"/>`,
+ slate:`<rect x="16" y="10" width="62" height="80" rx="5" fill="#f2efe8" stroke="#3a2a30" stroke-width="2"/><rect x="21" y="16" width="52" height="68" rx="2" fill="#dedad0"/><path d="M27 60c8-6 14 4 22-2s12-4 18-8" stroke="#3a2a30" stroke-width="2" fill="none"/><g stroke="#8d877c" stroke-width="2"><line x1="27" y1="24" x2="66" y2="24"/><line x1="27" y1="30" x2="60" y2="30"/></g><rect x="80" y="22" width="9" height="56" rx="4.5" fill="#b9b2a5" stroke="#3a2a30" stroke-width="2"/><rect x="82.5" y="26" width="4" height="48" rx="2" fill="#3a2a30"/>`,
+ shell:`<rect x="24" y="10" width="52" height="78" rx="9" fill="#c9774f" stroke="#3a2a30" stroke-width="2"/><rect x="24" y="10" width="52" height="78" rx="9" fill="url(#cl)" opacity=".5"/><g fill="#e6a47c" stroke="#9a4f31" stroke-width="1"><circle cx="40" cy="30" r="5"/><circle cx="46" cy="26" r="4"/><circle cx="58" cy="48" r="5"/><circle cx="64" cy="44" r="3.5"/><circle cx="38" cy="66" r="4.5"/><circle cx="44" cy="70" r="3"/></g><path d="M30 22c10 10 18 20 30 26M58 48c-6 8-14 14-20 18" stroke="#7d3f26" stroke-width="1.6" fill="none"/><defs><linearGradient id="cl" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs>`,
+ ring:`<ellipse cx="50" cy="58" rx="28" ry="12" fill="none" stroke="#c7ccd4" stroke-width="10"/><ellipse cx="50" cy="54" rx="28" ry="12" fill="none" stroke="#eef1f5" stroke-width="7"/><ellipse cx="50" cy="54" rx="28" ry="12" fill="none" stroke="#3a2a30" stroke-width="1.5"/><circle cx="50" cy="66" r="3" fill="#7ee0b0"/><path d="M50 22v12M40 26l4 8M60 26l-4 8" stroke="#ffcf5a" stroke-width="2.5" stroke-linecap="round"/>`,
+ buds:`<g stroke="#3a2a30" stroke-width="2"><path d="M30 34c-10 0-14 14-6 20 4 3 10 2 12-2l2 26h6l-2-30c2-8-4-14-12-14z" fill="#f3f1ec"/><path d="M70 34c10 0 14 14 6 20-4 3-10 2-12-2l-2 26h-6l2-30c-2-8 4-14 12-14z" fill="#f3f1ec"/></g><path d="M40 20q10-8 20 0M36 12q14-10 28 0" stroke="#ffcf5a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+ box:`<path d="M50 20l30 14v34L50 84 20 68V34z" fill="#5a5560" stroke="#3a2a30" stroke-width="2"/><path d="M50 20l30 14-30 14-30-14z" fill="#77717d"/><path d="M50 48v36L20 68V34z" fill="#4a4550"/><path d="M26 56l18 9" stroke="#9fe7ff" stroke-width="3" stroke-linecap="round"/><g stroke="#3a3540" stroke-width="1.5"><path d="M58 56l16-8M58 61l16-8M58 66l16-8"/></g>`,
+ glasses:`<g stroke="#3a2a30" stroke-width="3" fill="#d9eef0"><rect x="12" y="36" width="32" height="26" rx="10"/><rect x="56" y="36" width="32" height="26" rx="10"/></g><path d="M44 44q6-5 12 0" stroke="#3a2a30" stroke-width="3" fill="none"/><path d="M12 42L4 38M88 42l8-4" stroke="#3a2a30" stroke-width="3"/><g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="55" x2="38" y2="55"/><line x1="62" y1="55" x2="80" y2="55"/></g><g stroke="#2b8a9a" stroke-width="1.6"><line x1="18" y1="55" x2="34" y2="55"/><line x1="62" y1="55" x2="74" y2="55"/></g>`,
+ book:`<path d="M20 22h26c3 0 4 2 4 4v58c0-2-1-4-4-4H20z" fill="#d96c5a" stroke="#3a2a30" stroke-width="2"/><path d="M80 22H54c-3 0-4 2-4 4v58c0-2 1-4 4-4h26z" fill="#e88a74" stroke="#3a2a30" stroke-width="2"/><g stroke="#fbe3d6" stroke-width="2"><line x1="26" y1="34" x2="42" y2="34"/><line x1="58" y1="34" x2="74" y2="34"/><line x1="58" y1="42" x2="70" y2="42"/></g>`,
+ umbrella:`<path d="M14 46a36 30 0 0 1 72 0q-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0z" fill="#4f7fb8" stroke="#3a2a30" stroke-width="2"/><path d="M50 46v34q0 8-8 8t-6-6" stroke="#3a2a30" stroke-width="3" fill="none"/><path d="M50 16v-4" stroke="#3a2a30" stroke-width="3"/>`,
+ key:`<circle cx="34" cy="50" r="14" fill="none" stroke="#c99a3c" stroke-width="7"/><path d="M48 50h36v8M72 50v7M62 50v5" stroke="#c99a3c" stroke-width="6" fill="none"/>`
+};
+const svg=(k,cls='')=>`<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${S[k]}</svg>`;
+
+const O=[
+ {k:'reader',tag:'Tag 14',found:'Found on the 7:40 northbound. Slim paper-screen reader. The battery slides out of the bottom by hand, and the charging port clicks off too.'},
+ {k:'slate',tag:'Tag 9',found:'Large paper-screen slate with handwriting on it. A pen sleeps in a pod along its spine.'},
+ {k:'shell',tag:'Tag 22',found:'A reader in a clip-on clay-coloured coat. Almond blossoms are pressed into the back.'},
+ {k:'ring',tag:'Tag 3',found:'Plain silver ring, no screen. Faintly warm. A tiny green light inside the band.'},
+ {k:'buds',tag:'Tag 17',found:'Two small ear pieces. They murmur in two languages when someone nearby speaks.'},
+ {k:'box',tag:'Tag 30',found:'Heavy box about the size of a loaf. One thin line of light on the front. Hums very quietly.'},
+ {k:'glasses',tag:'Tag 6',found:'Plain frames. When you talk near them, faint words drift along the bottom of the lenses.'},
+ {k:'book',tag:'Tag 1',found:'A paperback, well thumbed. Turned by hand. No battery at all.'},
+ {k:'umbrella',tag:'Tag 11',found:'Blue umbrella. Left every week by somebody.'},
+ {k:'key',tag:'Tag 25',found:'A brass house key on its own. Nobody uses these much now.'}
+];
+
+const V=[
+ {o:'reader',name:'Mara',hair:'#2b1a12',coat:'#d9734e',skin:'#c58c6a',say:'I lost my reader. When it ran low on the train I just slid the old battery out and a fresh one in. No cable, no waiting.',more:'The port on the bottom comes off as well. Mine had the plain one on.',post:'Mara hasn\'t thrown out a device since 2028. When a part wears out, she swaps the part.'},
+ {o:'slate',name:'Theo',hair:'#7a5a3a',coat:'#4f7fb8',skin:'#f0c9a8',say:'It\'s a big flat page I write on. The pen lives in a little pod on the edge, so I never lose it.',more:'Bigger than a paperback. The screen looks like paper, even in full sun.',post:'Every note Theo has scribbled in a margin since university now sits in one folder he can print.'},
+ {o:'shell',name:'Ines',hair:'#1c1418',coat:'#8a5aa8',skin:'#a8714f',say:'My reader was wearing its coat. Clay coloured, with almond blossoms pressed into the back. It clicks on.',more:'Nobody else has one like it. I picked the pattern myself.',post:'Nobody carries a bare device any more. People choose them a coat the way they choose a scarf.'},
+ {o:'ring',name:'Dev',hair:'#151012',coat:'#3e8a7a',skin:'#9a6648',say:'A small ring. It told me I was getting a fever a full day before I felt anything.',more:'No screen on it. It just reads my finger while I sleep.',post:'Dev\'s office lets people stay home on the ring\'s word now. Winter colds spread a lot less.'},
+ {o:'buds',name:'Lia',hair:'#2a1a1a',coat:'#e0b040',skin:'#d9a27a',say:'Two little ear pieces. My grandma speaks Tagalog and I mostly speak English. With them in, we just talk.',more:'They stay quiet until someone speaks to me in another language.',post:'Lia and her grandmother recorded a whole afternoon of family stories. It was the first time they had both understood all of them.'},
+ {o:'box',name:'Rui',hair:'#4a4a4a',coat:'#5a6e3a',skin:'#e8bfa0',say:'A box about the size of a loaf of bread. It sits in our hall closet and does the thinking for the house, so nothing we say leaves home.',more:'One thin line of light on the front. It hums so quietly you forget it\'s there.',post:'Rui\'s building shares one closet box now. People only rent the big data centres on busy nights.'},
+ {o:'glasses',name:'Sol',hair:'#b9b2a8',coat:'#c4475e',skin:'#c99a78',say:'Glasses, plain frames. When people talk, their words show up softly along the bottom of the lenses.',more:'I\'m hard of hearing. They\'re how I follow a crowded room.',post:'Sol went back to the Thursday quiz night. Last week the team won.'},
+ {o:'book',name:'Mr Okafor',hair:'#e8e2d8',coat:'#6a4a3a',skin:'#6e4630',say:'Mine is very old fashioned. Made of paper. You turn it by hand, and it never needs charging.',more:'Red cover. My granddaughter laughs at it.',post:'Some things stayed. Mara, Theo and Ines all keep one of these on the shelf at home.'}
+];
+
+let st={i:0,sel:null,wrong:false,done:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const person=v=>`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="196" rx="80" ry="10" fill="rgba(0,0,0,.25)"/><path d="M30 200c0-50 30-74 70-74s70 24 70 74z" fill="${v.coat}"/><path d="M84 126l16 22 16-22" fill="#f6eedd" opacity=".85"/><rect x="88" y="104" width="24" height="26" rx="8" fill="${v.skin}"/><circle cx="100" cy="78" r="38" fill="${v.skin}"/><path d="M62 74c0-28 18-42 38-42s38 14 38 42c-8-14-22-20-38-20s-30 6-38 20z" fill="${v.hair}"/><circle cx="86" cy="82" r="3.5" fill="#2b1620"/><circle cx="114" cy="82" r="3.5" fill="#2b1620"/><path d="M90 98q10 7 20 0" stroke="#2b1620" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="76" cy="94" r="6" fill="#e07a7a" opacity=".35"/><circle cx="124" cy="94" r="6" fill="#e07a7a" opacity=".35"/></svg>`;
+
+function render(){
+ const end=st.i>=V.length;
+ $('progress').innerHTML=V.map((_,n)=>`<i class="${n<st.done.length?'on':''}"></i>`).join('');
+ if(end){
+  const left=O.filter(o=>!st.done.includes(o.k)).map(o=>o.tag).join(' and ');
+  $('bubble').innerHTML=`<b>Closing time</b>Everyone went home with what they lost. ${esc(left)} are still on the shelf, as they are most weeks.<div style="margin-top:12px"><button class="btn" id="again">Open the window again</button></div>`;
+  $('visitor').innerHTML='';
+  $('again').onclick=()=>{st={i:0,sel:null,wrong:false,done:[]};save();render()};
+ } else {
+  const v=V[st.i];
+  $('bubble').innerHTML=`<b>${esc(v.name)}</b>${esc(v.say)}${st.wrong?`<div class="extra">No, that's not mine. ${esc(v.more)}</div>`:''}`;
+  $('visitor').innerHTML=person(v);
+ }
+ $('grid').innerHTML=O.map(o=>`<button type="button" data-k="${o.k}" aria-pressed="${st.sel===o.k}" class="${st.done.includes(o.k)?'gone':''}" aria-label="${o.tag}">${svg(o.k)}<span>${o.tag}</span></button>`).join('');
+ const o=O.find(x=>x.k===st.sel);
+ $('inspect').innerHTML=o?`${svg(o.k)}<div><h4>${o.tag} · found tag</h4><p>${esc(o.found)}</p>${end?'':`<button class="btn" id="give">Hand it over</button>`}</div>`:`<div style="grid-column:1/-1;color:#7a5a66">Pick a tag on the shelf to read where it was found.</div>`;
+ if($('give'))$('give').onclick=give;
+}
+function give(){
+ const v=V[st.i];
+ if(st.sel===v.o){
+  st.done.push(v.o);
+  $('postTitle').textContent=`${v.name}, a few months later`;
+  $('postText').textContent=v.post;
+  $('post').classList.add('show');$('next').focus();
+ } else {st.wrong=true;}
+ save();render();
+}
+$('next').onclick=()=>{$('post').classList.remove('show');st.i++;st.sel=null;st.wrong=false;save();render()};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sel=b.dataset.k;render()});
+function save(){window.claude?.hot?.snapshot?.(()=>st)}
+function start(d){if(d&&Array.isArray(d.done))st=Object.assign(st,d,{});render();save()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script src="../games.js"></script><script src="../versions.js"></script>
+</body>
+</html>

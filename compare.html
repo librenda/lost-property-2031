@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare A and B</title><meta name="description" content="Play each game with and without the changes that wouldn’t pass, and note which one is better.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1d140d;color:#f1e4cb;font:19px/1.45 "EB Garamond",Georgia,serif}
+main{max-width:940px;margin:0 auto;padding:18px max(3vw,16px) 60px}
+h1,h2,p,fieldset{margin:0;padding:0;font-weight:500;line-height:1.15}p{line-height:1.45;font-weight:400}h1{font-size:clamp(34px,5vw,50px);margin:14px 0 10px}h2{font-size:29px}
+a{color:#eabb63;text-underline-offset:3px}.top a{display:inline-block;padding:10px 0}.soft{color:#d3c09f;max-width:64ch}
+section{border-top:1px solid #4a3727;margin-top:30px;padding-top:24px;display:grid;gap:14px;scroll-margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}.two>div{display:grid;gap:8px;align-content:start;justify-items:start}.two p{max-width:42ch}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:5px;background:#d9a648;color:#22150a;font-weight:600;text-decoration:none}.go:hover{background:#ebbb62}
+fieldset{border:0;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}legend{padding:0;margin-bottom:4px;font-weight:600}fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:#d9a648;margin:0}
+.note{display:grid;gap:6px}textarea{font:inherit;color:inherit;background:#2c2018;border:1px solid #6b5238;border-radius:5px;padding:9px 11px;width:100%;min-height:84px;resize:vertical}
+button{font:inherit;font-weight:600;color:#22150a;background:#d9a648;border:0;border-radius:5px;min-height:46px;padding:0 18px;cursor:pointer}.end{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+:focus-visible{outline:3px solid #d9a648;outline-offset:3px}#out:empty{display:none}#out{white-space:pre-wrap;margin-top:16px}
+@media(max-width:620px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<p class="top"><a href="./">All games</a></p>
+<h1>Compare A and B</h1>
+<p class="soft">A is the original. B is the same game without the changes that <a href="why.html">wouldn’t pass</a>. The second one you play will feel easier because you already know the game, so each pair says which to start with. Your notes stay in this browser.</p>
+<div id="pairs"></div>
+<div class="end"><button id="copy">Copy my notes</button><span id="said" aria-live="polite"></span></div><p id="out" class="soft"></p>
+</main>
+<script>
+const PAIRS = [
+  {a: 'v2/e2', b: 'v2/e2-b', name: 'Lost property, version 3', first: 'B', long: 'Playing to Wednesday night in each is enough. People start lying that morning.',
+    has: 'Four questions to choose from. On a phone, your list of things is under the shelf, a long scroll away.', out: 'One question, and people tell you everything they know. On a phone, your list is right under what they said.', ask: 'Did picking a question feel like a real decision, or just a step?'},
+  {a: 'v2', b: 'v2-b', name: 'Lost property, version 2', first: 'A', has: 'Letters describe what was lost, and you keep a list of things you’d want.', out: 'People come to a window, and there’s no list. The window is borrowed from version 3.', ask: 'Did you care more about who the thing belonged to?'},
+  {a: 'v1', b: 'v1-b', name: 'Lost property, version 1', first: 'B', has: 'Notes under the game explain every object.', out: 'No notes.', ask: 'Did you scroll down, and did it spoil anything?'},
+  {a: 'v4', b: 'v4-b', name: 'One small suitcase, version 2', first: 'A', has: 'Things have shapes, and they have to fit together in the bag.', out: 'A bag holds a number of things, whatever their shape.', ask: 'Afterwards, which one left you surer about what goes in which bag?'},
+  {a: 'v5', b: 'v5-b', name: 'The mending table', first: 'B', has: 'It counts your minutes, tests and parts thrown away.', out: 'No counters, and no totals at the end.', ask: 'Did the numbers change anything you did?'}
+];
+const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+const KEY = 'compare-1', SAYS = {A: 'A is better', B: 'B is better', same: 'No real difference'};
+let N = {}; try { N = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(N)); } catch {} };
+for (const p of PAIRS) {
+  const s = el('section'), two = el('div', 'two'), mine = N[p.a] ||= {}; s.id = p.b;
+  const side = (l, dir, text) => { const d = el('div'), go = el('a', 'go', `Play ${l}`); go.href = dir + '/'; d.append(el('p', '', text), go); return d; }, sides = {A: side('A', p.a, p.has), B: side('B', p.b, p.out)};
+  two.append(...(p.first === 'A' ? ['A', 'B'] : ['B', 'A']).map(k => sides[k]));
+  const f = el('fieldset'); f.append(el('legend', '', 'Which was better?'));
+  for (const [k, t] of Object.entries(SAYS)) { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = p.a; i.checked = mine.pick === k; i.onchange = () => { mine.pick = k; save(); }; l.append(i, t); f.append(l); }
+  const l = el('label', 'note'), t = el('textarea'); t.value = mine.note || ''; t.oninput = () => { mine.note = t.value; save(); }; l.append(el('span', '', p.ask), t);
+  s.append(el('h2', '', p.name), el('p', 'soft', `Start with ${p.first}. ${p.long || ''}`.trim()), two, f, l); $('pairs').append(s);
+}
+$('copy').onclick = async () => {
+  const done = PAIRS.filter(p => N[p.a].pick || (N[p.a].note || '').trim()); $('out').textContent = '';
+  if (!done.length) { $('said').textContent = 'Nothing to copy yet.'; return; }
+  const text = done.map(p => `${p.name}: ${SAYS[N[p.a].pick] || 'not decided'}.${(N[p.a].note || '').trim() ? ' ' + N[p.a].note.trim() : ''}`).join('\n');
+  try { await navigator.clipboard.writeText(text); $('said').textContent = 'Copied.'; } catch { $('said').textContent = 'Copy it from here:'; $('out').textContent = text; }
+};
+const go = () => { const h = decodeURIComponent(location.hash.slice(1)), p = PAIRS.find(p => p.a === h || p.b === h); if (p) document.getElementById(p.b).scrollIntoView(); }; addEventListener('hashchange', go); go(); document.fonts?.ready.then(go);
+</script></body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mending table</title>
+<meta name="claude:search" content="A hands-on repair puzzle set a few years from now. People bring broken everyday objects to a walnut workbench. The player undoes the screws, tests where the power stops, looks under parts, wipes, solders or swaps the right one, and sees the object come back to life. Teaches real fault finding, such as testing in the middle and cleaning before replacing, and ends with a helper for mending something real. Photoreal 3D renders.">
+<meta name="description" content="Open it up, find where the power stops, and bring it back to life. Then mend something real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../v5/style.css">
+</head>
+<body>
+<div id="wood"></div>
+<header>
+  <h1>The mending table</h1>
+  <nav id="jobs" aria-label="Jobs"></nav>
+  <div class="tools"><button id="real" class="pale">Mend something real</button><button id="sound" class="quiet">Sound on</button></div>
+</header>
+<main id="play">
+  <section id="tag" aria-label="The job"></section>
+  <section id="bench" aria-label="The bench"><div id="board"></div><div class="row" id="acts"></div><p id="told" aria-live="polite"></p></section>
+</main>
+<main id="help" hidden></main>
+<footer>The objects are 3D renders of things that don't exist quite like this yet. Nothing here is for sale.</footer>
+<dialog id="look" aria-labelledby="lookname"><canvas id="lens" width="720" height="460"></canvas><div class="words"><h2 id="lookname"></h2><p id="looktext" aria-live="polite"></p><div class="row" id="lookacts"></div></div></dialog>
+<dialog id="card" aria-labelledby="cardname"><h2 id="cardname"></h2><div id="cardbody"></div><div class="row" id="cardacts"></div></dialog>
+<script src="../v5/jobs.js"></script>
+<script src="../v5/help.js"></script>
+<script src="game.js"></script>
+<script src="../games.js"></script><script src="../versions.js"></script>
+</body>
+</html>

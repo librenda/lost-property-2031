@@ -19,7 +19,7 @@ details{font-size:17px;color:#d3c09f}summary{cursor:pointer;padding:9px 0;color:
 <p class="top"><a href="./">All games</a></p>
 <h1>Why it changed</h1>
 <p class="soft">A change should have a reason. These are ours, checked against published studies where we found one, including the changes that wouldn’t pass today. The studies looked at other games, so they’re a guide and not proof. No real players have tested these versions yet.</p>
-<div class="pick"><label for="which">Version</label><select id="which"></select><a id="play" href="./">Play it</a></div>
+<div class="pick"><label for="which">Version</label><select id="which"></select><a id="play" href="./">Play it</a><a id="twin" href="compare.html" hidden>Compare it with and without the changes that wouldn’t pass</a></div>
 <section id="notes" aria-live="polite"></section>
 </main>
 <script src="games.js"></script><script src="why.js"></script>
@@ -28,7 +28,7 @@ const $ = id => document.getElementById(id), el = (t, c, x) => { const e = docum
 const SAYS = {yes: 'Keep', maybe: 'Not proven yet', no: 'Wouldn’t pass'};
 for (const g of GAMES) { const o = el('optgroup'); o.label = g.name; for (const v of g.versions) if (WHY[v.dir]) { const p = el('option', '', `${v.n}. ${v.name}`); p.value = v.dir; o.append(p); } $('which').append(o); }
 function show() {
-  const dir = $('which').value, w = WHY[dir], box = $('notes'), ul = el('ul'), n = k => w.changes.filter(c => c[1] === k).length; $('play').href = dir + '/';
+  const dir = $('which').value, w = WHY[dir], box = $('notes'), ul = el('ul'), n = k => w.changes.filter(c => c[1] === k).length; $('play').href = dir + '/'; $('twin').href = 'compare.html#' + dir; $('twin').hidden = !n('no');
   for (const [what, verdict, why, ...from] of w.changes) {
     const li = el('li'), d = el('div'); d.append(el('h3', '', what), el('p', '', why));
     const keys = from.filter(k => STUDIES[k]);

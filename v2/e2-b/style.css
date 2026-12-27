@@ -1,0 +1,3 @@
+/* What differs from ../e2/style.css: the list can sit on the paper, under what the visitor said. */
+#talk #ledger{margin:0}#talk #ledger th{color:#74583a}#talk #ledger td{border-color:#0000001f}#talk #ledger td.no{color:#7a6343}#talk #ledger tr:hover{background:#0000000d}
+#talk #ledger td.hit{color:var(--sea)}#talk #ledger td.miss{color:#9a2f17}#talk #ledger td:nth-child(2){text-decoration:underline;text-decoration-color:#0004;text-underline-offset:3px}
