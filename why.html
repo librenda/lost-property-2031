@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why it changed</title><meta name="description" content="The reason for every change in every version of these games, what the research says, and which changes would not pass today.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1d140d;color:#f1e4cb;font:19px/1.45 "EB Garamond",Georgia,serif}
+main{max-width:940px;margin:0 auto;padding:18px max(3vw,16px) 60px}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:500;line-height:1.15}p{line-height:1.45;font-weight:400}h1{font-size:clamp(34px,5vw,50px);margin:14px 0 10px}h2{font-size:30px}h3{font-size:22px}
+a{color:#eabb63;text-underline-offset:3px}.top a{display:inline-block;padding:10px 0}
+.soft{color:#d3c09f;max-width:64ch}a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d9a648;outline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:22px 0 26px}select{font:inherit;color:inherit;background:#2c2018;border:1px solid #6b5238;border-radius:5px;min-height:46px;padding:0 10px;max-width:100%}
+.goal{font-size:23px;line-height:1.3;margin:8px 0 6px;max-width:40ch}
+ul{list-style:none;margin-top:16px}li{border-top:1px solid #4a3727;padding:16px 0 18px;display:grid;grid-template-columns:150px 1fr;gap:4px 22px}li>div{display:grid;gap:6px}
+.v{font-weight:600;font-size:18px;line-height:1.3;padding-top:2px}.yes{color:#9fd3a8}.maybe{color:#ecc56f}.no{color:#f2957a}
+details{font-size:17px;color:#d3c09f}summary{cursor:pointer;padding:9px 0;color:#eabb63}details p{padding:2px 0 8px}
+@media(max-width:620px){li{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<p class="top"><a href="./">All games</a></p>
+<h1>Why it changed</h1>
+<p class="soft">A change should have a reason. These are ours, checked against published studies where we found one, including the changes that wouldn’t pass today. The studies looked at other games, so they’re a guide and not proof. No real players have tested these versions yet.</p>
+<div class="pick"><label for="which">Version</label><select id="which"></select><a id="play" href="./">Play it</a></div>
+<section id="notes" aria-live="polite"></section>
+</main>
+<script src="games.js"></script><script src="why.js"></script>
+<script>
+const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+const SAYS = {yes: 'Keep', maybe: 'Not proven yet', no: 'Wouldn’t pass'};
+for (const g of GAMES) { const o = el('optgroup'); o.label = g.name; for (const v of g.versions) if (WHY[v.dir]) { const p = el('option', '', `${v.n}. ${v.name}`); p.value = v.dir; o.append(p); } $('which').append(o); }
+function show() {
+  const dir = $('which').value, w = WHY[dir], box = $('notes'), ul = el('ul'), n = k => w.changes.filter(c => c[1] === k).length; $('play').href = dir + '/';
+  for (const [what, verdict, why, ...from] of w.changes) {
+    const li = el('li'), d = el('div'); d.append(el('h3', '', what), el('p', '', why));
+    const keys = from.filter(k => STUDIES[k]);
+    if (keys.length) { const t = el('details'); t.append(el('summary', '', keys.length > 1 ? 'What the studies found' : 'What the study found')); for (const k of keys) { const s = STUDIES[k], p = el('p', '', s.found + ' '), a = el('a', '', s.who); a.href = s.url; p.append(a); t.append(p); } d.append(t); }
+    else d.append(el('p', 'soft', from.includes('test') ? 'We measured this ourselves.' : 'This is our judgement. We haven’t found a study that settles it.'));
+    li.append(el('span', 'v ' + verdict, SAYS[verdict]), d); ul.append(li);
+  }
+  box.replaceChildren(el('h2', '', 'What this version is for'), el('p', 'goal', w.goal), el('p', 'soft', `Keep: ${n('yes')}. Not proven yet: ${n('maybe')}. Wouldn’t pass: ${n('no')}.`), ul);
+}
+const start = () => { const h = decodeURIComponent(location.hash.slice(1)); if (WHY[h] && [...$('which').options].some(o => o.value === h)) $('which').value = h; show(); };
+$('which').onchange = () => { history.replaceState(null, '', '#' + $('which').value); show(); }; addEventListener('hashchange', start); start();
+</script></body></html>

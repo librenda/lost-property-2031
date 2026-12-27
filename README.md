@@ -26,6 +26,10 @@ There's something new every day: a new game, a better version of an older one, o
   - Version 2, [Which bag does it go in?](https://librenda.github.io/lost-property-2031/v4/) (`v4/`): pack, live the travel day, and take a real packing list with you.
   - Version 1, [One small suitcase](https://librenda.github.io/lost-property-2031/v3/) (`v3/`): work out what each trip needs, keep it charged, and make it fit.
 
+### Why each version changed
+
+Every version has [a page that gives the reason for each change](https://librenda.github.io/lost-property-2031/why.html), what the research says, and which changes wouldn't pass today.
+
 ### Going back to an older version
 
 You don't need to change anything to play an older version. Use the menu.
