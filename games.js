@@ -3,6 +3,8 @@
 // lines here go together, and the version menu shows only what is left.
 // A version marked A has a twin marked B: the same game without the changes that wouldn’t pass (see why.js and compare.html).
 const GAMES = [
+  {id: 'long-evening', name: 'The long evening', about: 'Five houses, five boxes of power and one storm. Find out what uses the most, and keep every window lit until midnight.', versions: [
+    {n: 1, dir: 'v6', name: 'The long evening', added: '2026-12-28', img: 'screenshots/v6.jpg', alt: 'Five small houses with lit windows on a wet street at dusk, each with a glowing box on its wall', what: 'Five nights, then as many storms as you like.'}]},
   {id: 'one-small-suitcase', name: 'One small suitcase', about: 'Pack three bags, use what’s in them along the way, and get all of it home again. Then make a real packing list.', versions: [
     {n: 3, dir: 'one-small-suitcase/3', name: 'Get it all home', added: '2026-12-28', img: 'screenshots/suitcase-3.jpg', alt: 'A kitchen from above, with four places to put things down and three packed bags beside it', what: 'Six places to leave things behind in, and a habit to pick up after each journey.'},
     {n: '2A', dir: 'v4', name: 'Which bag does it go in?', added: '2026-12-26', img: 'screenshots/v4.jpg', alt: 'Three open bags and a yellow note on a striped bedspread, half packed', what: 'Three bags, a travel day, and a real packing list.'},

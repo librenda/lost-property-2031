@@ -16,9 +16,20 @@ const STUDIES = {
   leaving: {who: 'Li and others, 2008', url: 'https://www-users.york.ac.uk/~pc530/pubs/Li_JEP2008.pdf', found: 'Two lab studies, with 31 and 34 people. People forget the last step once the main job is done, like the page left in the copier. An interruption just before it made that much more likely: 29.8% against 8.9% in the first study.'},
   ifthen: {who: 'Gollwitzer and Sheeran, 2006', url: 'https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions', found: 'A summary of 94 studies. Plans worded as “when this happens, I’ll do that” helped people do what they meant to, with a medium to large effect. Vague plans didn’t.'},
   picking: {who: 'A 66-person study of customizing a game', url: 'https://cyberpsychology.eu/article/view/4340', found: 'Being able to choose made people more willing to play again at first. The effect wasn’t clear in the later sessions, and enjoyment wasn’t measured directly.'},
+  energy: {who: 'Attari and others, 2010', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2941272', found: 'A survey of 505 people. They guessed that household things use far less energy than they do, and were furthest out on the biggest users. Asked for the best way to save, the most common answer was turning off the lights.'},
+  watts: {who: 'National Energy Action, 2022', url: 'https://www.nea.org.uk/wp-content/uploads/2023/06/How-much-do-my-appliances-cost-to-use-2022.pdf', found: 'Typical ratings: electric shower 7 to 10.5 kW, kettle 2.5 to 3, fan heater 1 to 3, oven 2 to 2.4, television under 0.2, and an LED bulb 0.006 to 0.01.'},
   hard: {who: 'Lomas and others, 2017', url: 'https://repository.tudelft.nl/record/uuid:c8957097-737e-4587-9ec8-c42984c48957', found: 'Over 15,000 players. When the game picked the difficulty, the easiest was the most motivating. When people picked for themselves, medium was. A moderate amount of newness worked best.'}
 };
 const WHY = {
+  'v6': {goal: 'Learn what really uses the power in a house.', changes: [
+    ['You aren’t told what uses the most', 'yes', 'Most people guess wrong, and lights are the usual guess. Finding out by watching a box go down is the point of the game.', 'energy', 'unsure'],
+    ['Each house will give up only one thing a night', 'yes', 'It makes you decide what matters. In our scripted games, a street that gave up its lights and screens stayed lit for about 12 of the 30 hours. One that gave up the right things and shared stayed lit for all 30.', 'test'],
+    ['What you learn is kept from night to night', 'yes', 'Nothing else carries over, so you get better because you know more. The bars only appear for things you’ve seen running. This is our own judgement.', ''],
+    ['The numbers are close to real ones', 'yes', 'The game is only worth learning from if it’s true at home. They’re typical ratings multiplied by how long each thing runs, then rounded.', 'watts'],
+    ['The same five people every night, with their own routines', 'yes', 'You plan around people you’ve got to know, and every request is to somebody.', 'needs'],
+    ['Later nights add one thing at a time: a broken wire, then a car', 'yes', 'Each changes the plan without adding a new control. The car is a second, bigger box that arrives late.', 'hard'],
+    ['At the end, you see what the best thing to ask for would have been', 'yes', 'It comes straight after the choice it’s about, so the next try is a better one.', 'help'],
+    ['Realistic houses with windows that go dark', 'maybe', 'The windows tell you how you’re doing at a glance. The rest of the detail is there for the first impression.', 'looks']]},
   'v1': {goal: 'Can you recognise a thing from what it did for someone?', changes: [
     ['People describe what a thing did, and nobody says what it’s called', 'yes', 'The gap between the description and the object is the whole game. Working it out is the fun part.', 'unsure'],
     ['A wrong guess costs nothing and gets you a second clue', 'yes', 'The player didn’t choose the difficulty, so a mistake should help them on and not punish them.', 'hard'],

@@ -16,6 +16,8 @@ It works on phones and computers, with nothing to install.
 
 There's something new every day: a new game, a better version of an older one, or both. Every version stays playable. Pick one from the menu at the top of any game, or on the [start page](https://librenda.github.io/lost-property-2031/).
 
+- **The long evening**
+  - Version 1, [The long evening](https://librenda.github.io/lost-property-2031/v6/) (`v6/`): keep five houses lit through a storm by finding out what uses the power.
 - **Lost property**
   - Version 3, [A week at the found shelf](https://librenda.github.io/lost-property-2031/v2/e2/) (`v2/e2/`): run the window for a week, spot the chancers, and give away what nobody comes for.
   - Version 2, [The found shelf](https://librenda.github.io/lost-property-2031/v2/) (`v2/`): realistic objects you can turn around and try.
@@ -40,6 +42,13 @@ Where a version has changes that wouldn't pass, there's a B version without them
 You don't need to change anything to play an older version. Use the menu.
 
 If you want the whole site as it was, each version has its own entry in the [history](https://github.com/librenda/lost-property-2031/commits/main). Each version's folder and its line in `games.js` arrive in the same commit, so an older copy of the site only lists the versions it has.
+
+## How to play the long evening
+
+- Every house has a box of power, and things it wants to run. Tap a house to see them.
+- Ask each house to give up one thing for the night. You only get one, so work out which matters.
+- Send power next door, up to 2 notches an hour on each wire, then let the hour go by.
+- What you've seen running stays in "What you've learned", for this night and every other one.
 
 ## How to play a week at the found shelf
 
