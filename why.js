@@ -13,6 +13,9 @@ const STUDIES = {
   unsure: {who: 'Kumari, Deterding and Freeman, 2019', url: 'https://eprints.whiterose.ac.uk/id/eprint/149801/', found: 'Interviews with players. Not knowing yet is a key part of what keeps people playing from moment to moment, mostly through curiosity and wanting to get good at it.'},
   recall: {who: 'Karpicke, 2025 review', url: 'https://learninglab.psych.purdue.edu/downloads/2025/2025_Karpicke_Retrieval_Based_Learning_Review.pdf', found: 'Having to remember something teaches it better than reading it again. The benefit is larger when the test comes a day or more later.'},
   cues: {who: 'Rogers and Milkman, 2016', url: 'https://www.hks.harvard.edu/publications/reminders-through-association', found: 'A distinctive object placed where you’ll see it can work better than a written reminder.'},
+  leaving: {who: 'Li and others, 2008', url: 'https://www-users.york.ac.uk/~pc530/pubs/Li_JEP2008.pdf', found: 'Two lab studies, with 31 and 34 people. People forget the last step once the main job is done, like the page left in the copier. An interruption just before it made that much more likely: 29.8% against 8.9% in the first study.'},
+  ifthen: {who: 'Gollwitzer and Sheeran, 2006', url: 'https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions', found: 'A summary of 94 studies. Plans worded as “when this happens, I’ll do that” helped people do what they meant to, with a medium to large effect. Vague plans didn’t.'},
+  picking: {who: 'A 66-person study of customizing a game', url: 'https://cyberpsychology.eu/article/view/4340', found: 'Being able to choose made people more willing to play again at first. The effect wasn’t clear in the later sessions, and enjoyment wasn’t measured directly.'},
   hard: {who: 'Lomas and others, 2017', url: 'https://repository.tudelft.nl/record/uuid:c8957097-737e-4587-9ec8-c42984c48957', found: 'Over 15,000 players. When the game picked the difficulty, the easiest was the most motivating. When people picked for themselves, medium was. A moderate amount of newness worked best.'}
 };
 const WHY = {
@@ -51,6 +54,17 @@ const WHY = {
     ['A note on the front door for last-minute things', 'yes', 'You see it at the moment you need it. The study suggests an unusual object by the door could work even better than a note.', 'cues'],
     ['Things still have to fit together like a puzzle', 'no', 'It was carried over from version 1. The lesson is which bag, not how to stack it, so the fitting is work that doesn’t teach anything.', 'extras'],
     ['A real packing list you can take away', 'yes', 'The point is a real trip, so the game should end with something you can use on one.', '']]},
+  'one-small-suitcase/3': {goal: 'Learn which bag each thing belongs in, and get all of it home again.', changes: [
+    ['Things no longer have to fit together', 'yes', 'The list below said this wouldn’t pass in version 2. Now a bag holds a number of things, so the only question is which bag.', 'extras'],
+    ['You use things along the way, put them down, and then have to leave', 'yes', 'Version 2 stopped once you’d found a thing. Most things are lost afterwards, when you’ve finished with them and somebody calls you away.', 'leaving'],
+    ['Everything is one of two questions: where is it, and where does it go now?', 'yes', 'The day now takes the same few taps all the way through, so the thinking goes on the answer and not on the controls. This is our own judgement.', ''],
+    ['Putting a thing down is free, and putting it away takes time', 'yes', 'That’s how it is on a real trip. In our scripted games, players who asked “will I need this again before I leave?” lost far less than players who never thought about it: under one thing a journey, against nine or ten.', 'test'],
+    ['Things you put down fade from view after a while', 'yes', 'If they stayed in sight there would be nothing to remember, and remembering is what teaches it.', 'recall'],
+    ['Habits are written as “when this happens, I do that”', 'yes', 'It’s the wording that has been shown to help. The ones you keep are printed on your real packing list.', 'ifthen'],
+    ['After a journey you pick one habit out of three', 'maybe', 'It gives you a reason to play again, and you pick what suits you. The evidence is from one small study, so this is one to watch.', 'picking'],
+    ['One habit is a sock on the door handle', 'yes', 'Version 2 used a note on the door. An odd object in the way is harder to stop noticing.', 'cues'],
+    ['Leaving with time to spare earns something nice, like a sit-down coffee', 'maybe', 'It’s a second goal, but good packing is the only way to get it, so it should help the first one.', 'extras'],
+    ['The picture, the question and the bags all fit on one phone screen', 'yes', 'You compare the three all the time. In our own check, a turn on a phone needed almost no scrolling.', 'test']]},
   'v5': {goal: 'Learn how to find out what’s wrong with a thing before you replace it.', changes: [
     ['Touch a dot to see if power gets that far', 'yes', 'Every test answers a question straight away and narrows down the next one.', 'unsure'],
     ['Six jobs, each with one habit', 'yes', 'Each job needs the new habit to solve it, so you use it before it’s explained.', 'help'],

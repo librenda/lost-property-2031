@@ -23,6 +23,7 @@ There's something new every day: a new game, a better version of an older one, o
 - **The mending table**
   - Version 1, [The mending table](https://librenda.github.io/lost-property-2031/v5/) (`v5/`): open up broken things, find the fault and mend it.
 - **One small suitcase**
+  - Version 3, [Get it all home](https://librenda.github.io/lost-property-2031/one-small-suitcase/3/) (`one-small-suitcase/3/`): use your things along the way, and leave nothing behind.
   - Version 2, [Which bag does it go in?](https://librenda.github.io/lost-property-2031/v4/) (`v4/`): pack, live the travel day, and take a real packing list with you.
   - Version 1, [One small suitcase](https://librenda.github.io/lost-property-2031/v3/) (`v3/`): work out what each trip needs, keep it charged, and make it fit.
 
@@ -54,6 +55,13 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Touch a gold dot to see if power gets that far. The fault is between the last dot that lights and the first that doesn't.
 - Tap a part to look underneath, then clean it, solder it or swap it. Put the lid back and try it.
 - "Mend something real" gives you a short list of things to try on something of your own.
+
+## How to play one small suitcase, version 3
+
+- Put each thing on you, in the day bag or in the suitcase.
+- In each place, say where a thing is when you need it. Then choose where it goes: down on something, which is free, or into a bag, which takes a minute or two.
+- When it's time to leave, look around for anything you've left, if you have the minutes.
+- After a journey, pick a habit to keep. "My packing list" makes a real list, with your habits on it.
 
 ## How to play one small suitcase, version 2
 
