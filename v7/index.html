@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three mornings</title>
+<meta name="description" content="Teach your gran’s new helper one short routine that works every morning, wherever the chairs have gone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Three mornings</h1><p id="where"></p><button id="days">The week</button><button id="sound">Sound on</button></header>
+<main>
+  <section id="rooms" aria-label="The mornings"></section>
+  <section id="desk">
+    <div id="say" aria-live="polite"></div>
+    <div id="cards"><h2>The routine</h2><ol id="list"></ol><p id="loop"></p><div id="add" aria-label="Add a card"></div></div>
+    <div id="go"></div>
+  </section>
+</main>
+<dialog id="box"></dialog>
+<footer>The rooms are 3D renders, and the helper doesn’t exist quite like this yet. Nothing here is for sale.</footer>
+<script src="rules.js"></script><script src="mornings.js"></script><script src="game.js"></script>
+<script src="../games.js"></script><script src="../versions.js"></script>
+</body>
+</html>

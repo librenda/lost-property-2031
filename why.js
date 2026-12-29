@@ -20,9 +20,20 @@ const STUDIES = {
   watts: {who: 'National Energy Action, 2022', url: 'https://www.nea.org.uk/wp-content/uploads/2023/06/How-much-do-my-appliances-cost-to-use-2022.pdf', found: 'Typical ratings: electric shower 7 to 10.5 kW, kettle 2.5 to 3, fan heater 1 to 3, oven 2 to 2.4, television under 0.2, and an LED bulb 0.006 to 0.01.'},
   evidence: {who: 'Hartwig and others, 2006', url: 'https://link.springer.com/doi/10.1007/s10979-006-9053-9', found: '82 police trainees each questioned one person. Those trained to ask about what they knew, without giving it away, told lies from truth 85.4% of the time. The untrained ones managed 56.1%.'},
   nerves: {who: 'Hartwig and Bond, 2011', url: 'https://pubmed.ncbi.nlm.nih.gov/21707129/', found: 'A summary of the research on spotting lies. The outward signs of lying are weak, and that’s the main reason people are bad at it.'},
+  sidebyside: {who: 'A Carnegie Mellon study, 2015', url: 'https://link.springer.com/10.3758/s13421-015-0509-3', found: 'Two studies with 60 students each. Seen side by side, examples that looked different taught an idea better than ones that looked alike (58% against 34%). Labelled examples did better than unlabelled ones. Shown one after another, how alike they looked made no difference.'},
+  tryfirst: {who: 'Sinha and Kapur, 2021', url: 'https://www.research-collection.ethz.ch/entities/publication/087241d3-ca0e-469e-a7f3-df9c122e2585', found: 'A summary of 118 comparisons between trying a problem first and being taught first. Trying first may help, but one part of the results was too uncertain to be sure.'},
   hard: {who: 'Lomas and others, 2017', url: 'https://repository.tudelft.nl/record/uuid:c8957097-737e-4587-9ec8-c42984c48957', found: 'Over 15,000 players. When the game picked the difficulty, the easiest was the most motivating. When people picked for themselves, medium was. A moderate amount of newness worked best.'}
 };
 const WHY = {
+  'v7': {goal: 'Learn to give instructions that still work when things change.', changes: [
+    ['Three different rooms, side by side, all following the same cards', 'yes', 'You find a rule by seeing what’s the same in places that look different. One room at a time would let you solve just that room.', 'sidebyside'],
+    ['The card being followed lights up, with the number of the room', 'yes', 'You can see which instruction caused what, in every room at once.', 'sidebyside'],
+    ['A fourth morning you can’t see until the other three work', 'yes', 'It catches answers that only worked by luck. On Friday, we found 108 routines that work in the first three rooms, and 62 of them fail in the fourth.', 'test'],
+    ['Then thirty more mornings, and you can ask to see one it missed', 'yes', 'It tells you how good your routine really is, straight after you’ve made it, and gives you a reason to improve it.', 'help'],
+    ['You try first, and the hints wait until you ask', 'maybe', 'Working it out is the fun part. The evidence that it teaches better is mixed, so the hints go all the way to the full answer.', 'tryfirst'],
+    ['One new idea a day', 'yes', 'Each day needs the idea before it and adds one more. We checked by computer that every day can be solved.', 'test'],
+    ['Cards are plain sentences', 'yes', 'It’s a kind of programming, but nobody should need to know that to play. This is our own judgement.', ''],
+    ['A simple room from above, not a detailed house', 'yes', 'You compare four rooms at once, so each one has to be clear when it’s small.', 'extras']]},
   'lost-property/4': {goal: 'Learn to tell who’s honest by asking what only the real owner could know.', changes: [
     ['Two questions each, and some of them are nearly useless', 'yes', 'Anyone can see a colour through the window. In our scripted games, asking only about colour and place got 5 things home in a week. Asking about marks and insides got about 10.', 'evidence', 'test'],
     ['Each question says what its answer is worth', 'yes', 'A small note says “anyone could see this” or “you haven’t looked”. That’s the idea the whole game rests on, so it shouldn’t be hidden.', 'help'],

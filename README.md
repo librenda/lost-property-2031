@@ -18,6 +18,8 @@ There's something new every day: a new game, a better version of an older one, o
 
 - **The long evening**
   - Version 1, [The long evening](https://librenda.github.io/lost-property-2031/v6/) (`v6/`): keep five houses lit through a storm by finding out what uses the power.
+- **Three mornings**
+  - Version 1, [Three mornings](https://librenda.github.io/lost-property-2031/v7/) (`v7/`): teach a small helper one routine that works every morning.
 - **Lost property**
   - Version 4, [What only the owner knows](https://librenda.github.io/lost-property-2031/lost-property/4/) (`lost-property/4/`): tell who's honest by asking what only the owner could know.
   - Version 3, [A week at the found shelf](https://librenda.github.io/lost-property-2031/v2/e2/) (`v2/e2/`): run the window for a week, spot the chancers, and give away what nobody comes for.
@@ -50,6 +52,13 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Ask each house to give up one thing for the night. You only get one, so work out which matters.
 - Send power next door, up to 2 notches an hour on each wire, then let the hour go by.
 - What you've seen running stays in "What you've learned", for this night and every other one.
+
+## How to play three mornings
+
+- The helper follows your cards from the top, and goes back to the top when it runs out.
+- Add cards, then try them. All the rooms use the same cards at the same time.
+- From Wednesday, a card can wait for something. Tap "Always" to change it.
+- When the first three rooms work, a fourth one opens that you haven't seen.
 
 ## How to play what only the owner knows
 

@@ -3,6 +3,8 @@
 // lines here go together, and the version menu shows only what is left.
 // A version marked A has a twin marked B: the same game without the changes that wouldn’t pass (see why.js and compare.html).
 const GAMES = [
+  {id: 'three-mornings', name: 'Three mornings', about: 'Your gran has a new helper that only follows cards. Teach it one short routine that works every morning, wherever the chairs have gone.', versions: [
+    {n: 1, dir: 'v7', name: 'Three mornings', added: '2026-12-29', img: 'screenshots/v7.jpg', alt: 'Three small wooden-floored rooms seen from above, each with a round helper carrying a tray between chairs and plants', what: 'Eight days at Gran’s, then as many other houses as you like.'}]},
   {id: 'lost-property', name: 'Lost property', about: 'Run the lost property window for a week. Work out what belongs to whom, spot the chancers, and give away what nobody comes for.', versions: [
     {n: 4, dir: 'lost-property/4', name: 'What only the owner knows', added: '2026-12-29', img: 'screenshots/lost-4.jpg', alt: 'A lost property window with a blurred figure behind ribbed glass, and a shelf of objects beside it', what: 'Work out who’s honest by asking what only the owner could know. A shorter week.'},
     {n: '3A', dir: 'v2/e2', name: 'A week at the found shelf', added: '2026-12-27', img: 'screenshots/shelf-3.jpg', alt: 'A person in a hat behind reeded glass at a wooden counter, beside a cabinet of numbered cubbyholes', what: 'A whole week to run, with a town that remembers what you did.'},
