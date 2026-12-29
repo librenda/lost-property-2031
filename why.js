@@ -18,9 +18,21 @@ const STUDIES = {
   picking: {who: 'A 66-person study of customizing a game', url: 'https://cyberpsychology.eu/article/view/4340', found: 'Being able to choose made people more willing to play again at first. The effect wasn’t clear in the later sessions, and enjoyment wasn’t measured directly.'},
   energy: {who: 'Attari and others, 2010', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2941272', found: 'A survey of 505 people. They guessed that household things use far less energy than they do, and were furthest out on the biggest users. Asked for the best way to save, the most common answer was turning off the lights.'},
   watts: {who: 'National Energy Action, 2022', url: 'https://www.nea.org.uk/wp-content/uploads/2023/06/How-much-do-my-appliances-cost-to-use-2022.pdf', found: 'Typical ratings: electric shower 7 to 10.5 kW, kettle 2.5 to 3, fan heater 1 to 3, oven 2 to 2.4, television under 0.2, and an LED bulb 0.006 to 0.01.'},
+  evidence: {who: 'Hartwig and others, 2006', url: 'https://link.springer.com/doi/10.1007/s10979-006-9053-9', found: '82 police trainees each questioned one person. Those trained to ask about what they knew, without giving it away, told lies from truth 85.4% of the time. The untrained ones managed 56.1%.'},
+  nerves: {who: 'Hartwig and Bond, 2011', url: 'https://pubmed.ncbi.nlm.nih.gov/21707129/', found: 'A summary of the research on spotting lies. The outward signs of lying are weak, and that’s the main reason people are bad at it.'},
   hard: {who: 'Lomas and others, 2017', url: 'https://repository.tudelft.nl/record/uuid:c8957097-737e-4587-9ec8-c42984c48957', found: 'Over 15,000 players. When the game picked the difficulty, the easiest was the most motivating. When people picked for themselves, medium was. A moderate amount of newness worked best.'}
 };
 const WHY = {
+  'lost-property/4': {goal: 'Learn to tell who’s honest by asking what only the real owner could know.', changes: [
+    ['Two questions each, and some of them are nearly useless', 'yes', 'Anyone can see a colour through the window. In our scripted games, asking only about colour and place got 5 things home in a week. Asking about marks and insides got about 10.', 'evidence', 'test'],
+    ['Each question says what its answer is worth', 'yes', 'A small note says “anyone could see this” or “you haven’t looked”. That’s the idea the whole game rests on, so it shouldn’t be hidden.', 'help'],
+    ['Some honest people are nervous now, and some forget', 'yes', 'In version 3 the light on the counter gave liars away. That taught something untrue, because nerves are a poor clue.', 'nerves'],
+    ['You find out how you could have known', 'yes', 'When a chancer is caught, or gets past you, the game shows which answer gave them away.', 'help'],
+    ['The trust score is now a sentence in the morning', 'yes', 'The list below only gave the number a maybe. It still matters, but you no longer play to a number.', 'extras'],
+    ['A shorter week, with about 32 visitors', 'yes', 'The list below said around 40 was a lot. The later ones weren’t teaching anything new. This is our own judgement.', ''],
+    ['On a phone, the list sits right under the answers', 'yes', 'The list below said it was too far away. You compare the two all the time, so they need to be on the screen together.', 'recall'],
+    ['Three new stories in the second week', 'maybe', 'They give you people to come back for. We can’t tell whether they matter without real players.', 'needs'],
+    ['The shop and the ribbed glass are the same as before', 'maybe', 'They got a maybe last time and nothing new has settled it.', 'extras']]},
   'v6': {goal: 'Learn what really uses the power in a house.', changes: [
     ['You aren’t told what uses the most', 'yes', 'Most people guess wrong, and lights are the usual guess. Finding out by watching a box go down is the point of the game.', 'energy', 'unsure'],
     ['Each house will give up only one thing a night', 'yes', 'It makes you decide what matters. In our scripted games, a street that gave up its lights and screens stayed lit for about 12 of the 30 hours. One that gave up the right things and shared stayed lit for all 30.', 'test'],

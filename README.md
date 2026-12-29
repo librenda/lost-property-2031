@@ -19,6 +19,7 @@ There's something new every day: a new game, a better version of an older one, o
 - **The long evening**
   - Version 1, [The long evening](https://librenda.github.io/lost-property-2031/v6/) (`v6/`): keep five houses lit through a storm by finding out what uses the power.
 - **Lost property**
+  - Version 4, [What only the owner knows](https://librenda.github.io/lost-property-2031/lost-property/4/) (`lost-property/4/`): tell who's honest by asking what only the owner could know.
   - Version 3, [A week at the found shelf](https://librenda.github.io/lost-property-2031/v2/e2/) (`v2/e2/`): run the window for a week, spot the chancers, and give away what nobody comes for.
   - Version 2, [The found shelf](https://librenda.github.io/lost-property-2031/v2/) (`v2/`): realistic objects you can turn around and try.
   - Version 1, [The first version](https://librenda.github.io/lost-property-2031/v1/) (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
@@ -49,6 +50,12 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Ask each house to give up one thing for the night. You only get one, so work out which matters.
 - Send power next door, up to 2 notches an hour on each wire, then let the hour go by.
 - What you've seen running stays in "What you've learned", for this night and every other one.
+
+## How to play what only the owner knows
+
+- Each morning, take a closer look at a few things on the shelf. Turn one over for its mark, or try it to see what it remembers.
+- People tell you what a thing did for them. You get two questions each, so ask for something that can't be seen from the street.
+- Give the thing back, say it isn't here, or ask them to come back tomorrow.
 
 ## How to play a week at the found shelf
 
