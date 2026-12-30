@@ -27,6 +27,8 @@ There's something new every day: a new game, a better version of an older one, o
   - Version 1, [The first version](https://librenda.github.io/lost-property-2031/v1/) (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
 - **The mending table**
   - Version 1, [The mending table](https://librenda.github.io/lost-property-2031/v5/) (`v5/`): open up broken things, find the fault and mend it.
+- **Before anyone wakes up**
+  - Version 1, [Before anyone wakes up](https://librenda.github.io/lost-property-2031/v8/) (`v8/`): put a sleeping house back in order, one thing at a time.
 - **One small suitcase**
   - Version 4, [Who's got the tickets?](https://librenda.github.io/lost-property-2031/one-small-suitcase/4/) (`one-small-suitcase/4/`): pack for four people who keep splitting up.
   - Version 3, [Get it all home](https://librenda.github.io/lost-property-2031/one-small-suitcase/3/) (`one-small-suitcase/3/`): use your things along the way, and leave nothing behind.
@@ -81,6 +83,13 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Touch a gold dot to see if power gets that far. The fault is between the last dot that lights and the first that doesn't.
 - Tap a part to look underneath, then clean it, solder it or swap it. Put the lid back and try it.
 - "Mend something real" gives you a short list of things to try on something of your own.
+
+## How to play before anyone wakes up
+
+- Tap a square to roll there, or use the arrow keys. The big button (or the space bar) picks a thing up and puts it down.
+- Bring each thing to the dotted ring that shows it.
+- You carry one thing at a time. Most things keep working where you leave them.
+- Undo as much as you like. If you're stuck, ask for a hint.
 
 ## How to play who's got the tickets
 

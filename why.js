@@ -24,9 +24,20 @@ const STUDIES = {
   tryfirst: {who: 'Sinha and Kapur, 2021', url: 'https://www.research-collection.ethz.ch/entities/publication/087241d3-ca0e-469e-a7f3-df9c122e2585', found: 'A summary of 118 comparisons between trying a problem first and being taught first. Trying first may help, but one part of the results was too uncertain to be sure.'},
   whoremembers: {who: 'Wegner, Erber and Raymond, 1991', url: 'https://scholar.harvard.edu/sites/scholar.harvard.edu/files/dwegner/files/wegnererberraymond1991.pdf', found: '118 people in 59 dating couples. Being told who should remember what helped strangers who were paired up (30.1 things against 27.6). It hurt real couples (23.8 against 31.4), who already had their own way of doing it.'},
   together: {who: 'Browning and others', url: 'https://researchers.westernsydney.edu.au/en/publications/collaboration-and-prospective-memory-comparing-nominal-and-collab/', found: 'Strangers working together remembered fewer things to do than the same number of people working alone, added up. Couples showed no difference. The summary page doesn’t say how many people took part.'},
+  parts: {who: 'McCaffrey, 2012', url: 'https://www.psychologicalscience.org/news/releases/stumped-by-a-problem-this-technique-unsticks-you.html', found: 'People were taught to describe a thing’s parts without saying what they’re for. They solved 67% more of eight problems than people who weren’t taught. The page doesn’t say how many people took part.'},
   hard: {who: 'Lomas and others, 2017', url: 'https://repository.tudelft.nl/record/uuid:c8957097-737e-4587-9ec8-c42984c48957', found: 'Over 15,000 players. When the game picked the difficulty, the easiest was the most motivating. When people picked for themselves, medium was. A moderate amount of newness worked best.'}
 };
 const WHY = {
+  'v8': {goal: 'Learn to look at a thing and ask what else it could do.', changes: [
+    ['Everything works where you leave it, as well as in your hands', 'yes', 'We’re used to things doing one job, and that hides the others. Eight of the ten rooms can’t be finished unless you put something down in the right place.', 'parts', 'test'],
+    ['You can only carry one thing', 'yes', 'It’s what makes you put things down, and that’s when you see what else they do. This is our own judgement.', ''],
+    ['A list of what things do, which fills in as you find out', 'yes', 'It names the second job as something you haven’t found yet, so you know there’s one to look for.', 'parts'],
+    ['Dotted lines show where a thing is working', 'yes', 'You shouldn’t have to count squares or guess. The puzzle is where to put it.', 'recall'],
+    ['Undo any move, and nothing can be failed', 'yes', 'You find out what things do by trying them, so trying has to be free. This is our own judgement.', ''],
+    ['When you can’t go somewhere, it says why', 'yes', 'Tapping a dark square says it’s too dark. That’s the clue to which thing you need.', 'help'],
+    ['Hints go from the idea to the next square', 'yes', 'The first one says what to think about. After that, it shows you the next step from wherever you are.', 'tryfirst'],
+    ['Each person finds their thing in the morning', 'maybe', 'It gives a tidy-up game somebody to do it for. We can’t tell whether it matters without real players.', 'needs'],
+    ['A new house whenever you want one', 'maybe', 'All 60 can be solved, but they don’t teach anything new. They’re there if you want more.', 'test']]},
   'one-small-suitcase/4': {goal: 'Learn who should carry what when a group splits up, and to keep two of what matters in two different bags.', changes: [
     ['Four people with a bag each, and the group splits up at every stop', 'yes', 'Version 3 was about one person, and one rule beat everything after a few trips. Here, a thing only helps the people who are standing next to it.', 'test'],
     ['Two of the tickets, the money and the keys', 'yes', 'Having somebody else remember it doesn’t make a group forget less. A copy in a second bag works whoever forgets.', 'together'],

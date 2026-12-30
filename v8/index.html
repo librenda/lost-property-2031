@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before anyone wakes up</title>
+<meta name="description" content="You’re a small cleaner in a sleeping house. Carry one thing at a time, and find out what it does when you put it down.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Before anyone wakes up</h1><button id="all">Rooms</button><button id="sound">Sound on</button></header>
+<main><section id="room"><canvas id="c" tabindex="0" role="img" aria-label="A room at night, seen from above. Use the arrow keys to move and the space bar to pick up or put down."></canvas></section>
+<section id="side"><div id="say" aria-live="polite"></div><div id="do"></div><div id="know"></div></section></main>
+<dialog id="box"></dialog>
+<footer>The rooms and things are 3D renders, and some of them don’t exist quite like this yet. Nothing here is for sale.</footer>
+<script src="rules.js"></script><script src="rooms.js"></script><script src="game.js"></script>
+<script src="../games.js"></script><script src="../versions.js"></script>
+</body>
+</html>

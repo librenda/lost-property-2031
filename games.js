@@ -3,6 +3,8 @@
 // lines here go together, and the version menu shows only what is left.
 // A version marked A has a twin marked B: the same game without the changes that wouldn’t pass (see why.js and compare.html).
 const GAMES = [
+  {id: 'before-anyone-wakes', name: 'Before anyone wakes up', about: 'You’re a small cleaner in a sleeping house. Carry one thing at a time, and find out what it does when you put it down.', versions: [
+    {n: 1, dir: 'v8', name: 'Before anyone wakes up', added: '2026-12-30', img: 'screenshots/v8.jpg', alt: 'A dark corridor from above, with a small round cleaner in the light of a lamp', what: 'Ten rooms in one night, then as many other houses as you like.'}]},
   {id: 'one-small-suitcase', name: 'One small suitcase', about: 'Four people, four bags, and the group keeps splitting up. Get the right things to the right people, then make a real packing list.', versions: [
     {n: 4, dir: 'one-small-suitcase/4', name: 'Who’s got the tickets?', added: '2026-12-30', img: 'screenshots/suitcase-4.jpg', alt: 'Four people about to split up at a station, with a small bag each', what: 'Pack for four people before you know who’ll end up with whom.'},
     {n: 3, dir: 'one-small-suitcase/3', name: 'Get it all home', added: '2026-12-28', img: 'screenshots/suitcase-3.jpg', alt: 'A kitchen from above, with four places to put things down and three packed bags beside it', what: 'Six places to leave things behind in, and a habit to pick up after each journey.'},
