@@ -27,6 +27,8 @@ There's something new every day: a new game, a better version of an older one, o
   - Version 1, [The first version](https://librenda.github.io/lost-property-2031/v1/) (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
 - **The mending table**
   - Version 1, [The mending table](https://librenda.github.io/lost-property-2031/v5/) (`v5/`): open up broken things, find the fault and mend it.
+- **One long table**
+  - Version 1, [One long table](https://librenda.github.io/lost-property-2031/v9/) (`v9/`): put things out on a winter street so that neighbours meet.
 - **Before anyone wakes up**
   - Version 2, [Sleepwalkers](https://librenda.github.io/lost-property-2031/before-anyone-wakes/2/) (`before-anyone-wakes/2/`): put things where they'll steer a sleepwalker back to bed.
   - Version 1, [Before anyone wakes up](https://librenda.github.io/lost-property-2031/v8/) (`v8/`): put a sleeping house back in order, one thing at a time.
@@ -84,6 +86,13 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Touch a gold dot to see if power gets that far. The fault is between the last dot that lights and the first that doesn't.
 - Tap a part to look underneath, then clean it, solder it or swap it. Put the lid back and try it.
 - "Mend something real" gives you a short list of things to try on something of your own.
+
+## How to play one long table
+
+- Choose one thing a day. Dotted lines show who wants it, when, and which way they walk.
+- People stop if it's on their way or right beside it.
+- Two people meet if they stop at the same time of day, at the same thing or at things side by side.
+- Meeting twice means they know each other. Get all eight to one table by New Year's Eve.
 
 ## How to play sleepwalkers
 

@@ -3,6 +3,8 @@
 // lines here go together, and the version menu shows only what is left.
 // A version marked A has a twin marked B: the same game without the changes that wouldn’t pass (see why.js and compare.html).
 const GAMES = [
+  {id: 'one-long-table', name: 'One long table', about: 'Eight neighbours who’ve never met, and six days until New Year’s Eve. Put things out on the street where their days cross.', versions: [
+    {n: 1, dir: 'v9', name: 'One long table', added: '2026-12-31', img: 'screenshots/v9.jpg', alt: 'A small snowy street from above, with eight houses, people in hats and dotted lines where they walk', what: 'One thing a day for six days, then a party. Thirty streets.'}]},
   {id: 'before-anyone-wakes', name: 'Before anyone wakes up', about: 'You’re a small cleaner in a sleeping house. Carry one thing at a time, and find out what it does when you put it down.', versions: [
     {n: 2, dir: 'before-anyone-wakes/2', name: 'Sleepwalkers', added: '2026-12-31', img: 'screenshots/before-2.jpg', alt: 'A dark attic from above, with somebody in a nightcap and a dotted line showing the way to their bed', what: 'Somebody’s up and still asleep. Put things in the right places and they’ll walk back to bed.'},
     {n: 1, dir: 'v8', name: 'Before anyone wakes up', added: '2026-12-30', img: 'screenshots/v8.jpg', alt: 'A dark corridor from above, with a small round cleaner in the light of a lamp', what: 'Ten rooms in one night, then as many other houses as you like.'}]},
