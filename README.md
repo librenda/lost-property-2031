@@ -28,6 +28,7 @@ There's something new every day: a new game, a better version of an older one, o
 - **The mending table**
   - Version 1, [The mending table](https://librenda.github.io/lost-property-2031/v5/) (`v5/`): open up broken things, find the fault and mend it.
 - **Before anyone wakes up**
+  - Version 2, [Sleepwalkers](https://librenda.github.io/lost-property-2031/before-anyone-wakes/2/) (`before-anyone-wakes/2/`): put things where they'll steer a sleepwalker back to bed.
   - Version 1, [Before anyone wakes up](https://librenda.github.io/lost-property-2031/v8/) (`v8/`): put a sleeping house back in order, one thing at a time.
 - **One small suitcase**
   - Version 4, [Who's got the tickets?](https://librenda.github.io/lost-property-2031/one-small-suitcase/4/) (`one-small-suitcase/4/`): pack for four people who keep splitting up.
@@ -83,6 +84,13 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Touch a gold dot to see if power gets that far. The fault is between the last dot that lights and the first that doesn't.
 - Tap a part to look underneath, then clean it, solder it or swap it. Put the lid back and try it.
 - "Mend something real" gives you a short list of things to try on something of your own.
+
+## How to play sleepwalkers
+
+- The dotted line shows where they'll walk. They go straight on, and turn right when something's in the way.
+- If they can see a lamp on the floor, they'll walk to it.
+- They wake up if they step in the wet or on a creaky board. The umbrella and the hush stones fix the squares around them.
+- When the line reaches the bed, let them walk.
 
 ## How to play before anyone wakes up
 
