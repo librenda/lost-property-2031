@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mending table: Six Saturdays</title>
+<meta name="description" content="Everybody in the village brings their broken things to the hall. You can mend them, or show people how, so that they can help the next ones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>The mending table</h1><p id="when"></p><div class="tools"><button id="again" class="quiet">Start again</button><button id="sound" class="quiet">Sound on</button></div></header>
+<main>
+  <section id="hall" aria-label="The village hall"><div id="tables"></div><div id="queue" aria-label="Waiting"></div></section>
+  <section id="panel" aria-live="polite"></section>
+</main>
+<footer>The objects are 3D renders of things that don't exist quite like this yet. Nothing here is for sale.</footer>
+<dialog id="bench" aria-labelledby="benchname"><h2 id="benchname"></h2><p id="benchsay" aria-live="polite"></p><div id="board"></div><div class="row" id="benchdo"></div></dialog>
+<dialog id="card" aria-labelledby="cardname"><h2 id="cardname"></h2><div id="cardbody"></div><div class="row" id="carddo"></div></dialog>
+<script src="rules.js"></script><script src="bench.js"></script><script src="words.js"></script><script src="game.js"></script>
+<script src="../../games.js"></script><script src="../../versions.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1d2b2a;--soft:#4c5f5b;--go:#b23a22;--paper:#fdf8ea}
+body{background:#dfe9d2;color:var(--ink);font:400 18px/1.42 Karla,Verdana,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:8px 15px;border-radius:8px;font-weight:700}button:disabled{opacity:.42;cursor:default}button:focus-visible,canvas:focus-visible{outline:3px solid #1b5f8a;outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:5px 18px}h1,h2{font-family:Bitter,Georgia,serif;font-weight:700;line-height:1.15}h1{font-size:25px}#sound{margin-left:auto;font-weight:500}
+#days{display:flex;flex-wrap:wrap}#days button{min-width:42px;padding:6px 8px;border-radius:21px}#days .done{color:#2f6b3c}#days [aria-current]{background:var(--ink);color:#fff}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;padding:2px 18px;max-width:1560px;width:100%;margin:0 auto;align-items:start}
+#sky{display:grid;place-items:center}canvas{display:block;border-radius:12px;touch-action:manipulation;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#side{display:grid;gap:14px}#say{display:grid;gap:10px}h2{font-size:27px}.card{background:var(--paper);border-radius:3px;padding:12px 15px;border-left:5px solid #b23a22;font-size:18px}.card small{display:block;color:var(--soft);font-size:15px;margin-bottom:2px}.know{font-weight:700;color:#24593a}.warn{font-weight:700;color:#8f2b16}
+#do{display:flex;flex-wrap:wrap;gap:8px}.main{background:var(--go);color:#fff;flex:1 1 100%;min-height:50px}.main:hover{background:#962e19}.plain{background:#c5d6b9;flex:1 1 auto}.plain:hover{background:#b3c8a5}
+footer{padding:10px 18px;color:var(--soft);font-size:15px;max-width:1560px;width:100%;margin:0 auto}
+@media(max-width:760px){header{padding:2px 10px;gap:0 8px}h1{font-size:20px}#sound{font-size:16px;padding:6px 4px}#days{order:3;flex-basis:100%}#days button{min-width:36px;min-height:40px;padding:4px 6px}main{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:0 8px}#side{gap:8px}#say{gap:5px;font-size:17px;min-height:74px;align-content:start}h2{font-size:20px}.card{padding:7px 11px;font-size:17px}.main{min-height:46px}}
+@media(min-width:761px) and (max-height:480px){header{padding:0 12px}h1{font-size:20px}main{grid-template-columns:minmax(0,1fr) 262px;gap:12px;padding:0 12px}#say{gap:6px;font-size:16px}h2{font-size:20px}.card{padding:7px 10px;font-size:16px}#side{gap:8px}}

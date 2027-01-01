@@ -3,6 +3,12 @@
 // lines here go together, and the version menu shows only what is left.
 // A version marked A has a twin marked B: the same game without the changes that wouldn’t pass (see why.js and compare.html).
 const GAMES = [
+  {id: 'warm-air', name: 'Warm air', about: 'Fly the post over a valley on a wing with no motor. Read the clouds, the birds and the fields to find where the air goes up.', versions: [
+    {n: 1, dir: 'v10', name: 'Warm air', added: '2027-01-01', img: 'screenshots/v10.jpg', alt: 'A green valley from above, with a small white wing circling beside a cloud, a lake and three villages', what: 'Seven days to learn the sky, then a new valley whenever you like.'}]},
+  {id: 'mending-table', name: 'The mending table', about: 'Take the lid off, find where the power stops, and bring it back to life. Then get help mending something real.', versions: [
+    {n: 2, dir: 'mending-table/2', name: 'Six Saturdays', added: '2027-01-01', img: 'screenshots/mending-2.jpg', alt: 'A village hall with a wooden floor, people mending things at tables, and more people waiting by the door', what: 'Everybody in the village has something broken. Mend it, or show them how, and they’ll help the next one.'},
+    {n: '1A', dir: 'v5', name: 'The mending table', added: '2026-12-27', img: 'screenshots/v5.jpg', alt: 'A wooden box with its lid off on a dark workbench, showing the parts and wires inside', what: 'Six jobs, then anyone who walks in.'},
+    {n: '1B', dir: 'v5-b', name: 'Without the counters', added: '2026-12-27', img: 'screenshots/v5.jpg', alt: 'A wooden box with its lid off on a dark workbench, showing the parts and wires inside', what: 'The same jobs, with no minutes, tests or parts to count.'}]},
   {id: 'one-long-table', name: 'One long table', about: 'Eight neighbours who’ve never met, and six days until New Year’s Eve. Put things out on the street where their days cross.', versions: [
     {n: 1, dir: 'v9', name: 'One long table', added: '2026-12-31', img: 'screenshots/v9.jpg', alt: 'A small snowy street from above, with eight houses, people in hats and dotted lines where they walk', what: 'One thing a day for six days, then a party. Thirty streets.'}]},
   {id: 'before-anyone-wakes', name: 'Before anyone wakes up', about: 'You’re a small cleaner in a sleeping house. Carry one thing at a time, and find out what it does when you put it down.', versions: [
@@ -25,8 +31,5 @@ const GAMES = [
     {n: '1A', dir: 'v1', name: 'The first version', added: '2026-12-24', img: 'screenshots/v1.jpg', alt: 'A drawn lost property window with a visitor and a shelf', what: 'Where it started, drawn in code.'},
     {n: '1B', dir: 'v1-b', name: 'Without the notes', added: '2026-12-27', img: 'screenshots/v1.jpg', alt: 'A drawn lost property window with a visitor and a shelf', what: 'The first version, without the notes that gave away the answers.'}]},
   {id: 'long-evening', name: 'The long evening', about: 'Five houses, five boxes of power and one storm. Find out what uses the most, and keep every window lit until midnight.', versions: [
-    {n: 1, dir: 'v6', name: 'The long evening', added: '2026-12-28', img: 'screenshots/v6.jpg', alt: 'Five small houses with lit windows on a wet street at dusk, each with a glowing box on its wall', what: 'Five nights, then as many storms as you like.'}]},
-  {id: 'mending-table', name: 'The mending table', about: 'Take the lid off, find where the power stops, and bring it back to life. Then get help mending something real.', versions: [
-    {n: '1A', dir: 'v5', name: 'The mending table', added: '2026-12-27', img: 'screenshots/v5.jpg', alt: 'A wooden box with its lid off on a dark workbench, showing the parts and wires inside', what: 'Six jobs, then anyone who walks in.'},
-    {n: '1B', dir: 'v5-b', name: 'Without the counters', added: '2026-12-27', img: 'screenshots/v5.jpg', alt: 'A wooden box with its lid off on a dark workbench, showing the parts and wires inside', what: 'The same jobs, with no minutes, tests or parts to count.'}]}
+    {n: 1, dir: 'v6', name: 'The long evening', added: '2026-12-28', img: 'screenshots/v6.jpg', alt: 'Five small houses with lit windows on a wet street at dusk, each with a glowing box on its wall', what: 'Five nights, then as many storms as you like.'}]}
 ];

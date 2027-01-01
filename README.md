@@ -26,7 +26,10 @@ There's something new every day: a new game, a better version of an older one, o
   - Version 2, [The found shelf](https://librenda.github.io/lost-property-2031/v2/) (`v2/`): realistic objects you can turn around and try.
   - Version 1, [The first version](https://librenda.github.io/lost-property-2031/v1/) (`v1/`): the original, drawn in SVG, with notes on the idea underneath.
 - **The mending table**
+  - Version 2, [Six Saturdays](https://librenda.github.io/lost-property-2031/mending-table/2/) (`mending-table/2/`): mend things for people, or show them how so that they can help the next ones.
   - Version 1, [The mending table](https://librenda.github.io/lost-property-2031/v5/) (`v5/`): open up broken things, find the fault and mend it.
+- **Warm air**
+  - Version 1, [Warm air](https://librenda.github.io/lost-property-2031/v10/) (`v10/`): fly the post on a wing with no motor, by finding where the air goes up.
 - **One long table**
   - Version 1, [One long table](https://librenda.github.io/lost-property-2031/v9/) (`v9/`): put things out on a winter street so that neighbours meet.
 - **Before anyone wakes up**
@@ -86,6 +89,20 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Touch a gold dot to see if power gets that far. The fault is between the last dot that lights and the first that doesn't.
 - Tap a part to look underneath, then clean it, solder it or swap it. Put the lid back and try it.
 - "Mend something real" gives you a short list of things to try on something of your own.
+
+## How to play warm air
+
+- Tap where to go. The wing flies there and circles.
+- It always sinks, except in rising air. The dashed line is as far as you can get from here.
+- Look for white clouds, circling birds and dark ploughed fields. Ragged grey clouds have finished, and water pulls you down.
+- Circle until the bar's full, then go on. Drop a letter at every village with an envelope over it.
+
+## How to play six Saturdays
+
+- Tap somebody by the door to hear what's wrong, then tap a table.
+- Mending it takes an hour. Showing them how takes two, and then they have a table of their own.
+- At your own table, touch a gold dot to see if power gets that far. You have three tests and one repair.
+- You won't be there on the last Saturday.
 
 ## How to play one long table
 
