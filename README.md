@@ -21,6 +21,7 @@ There's something new every day: a new game, a better version of an older one, o
 - **Three mornings**
   - Version 1, [Three mornings](https://librenda.github.io/lost-property-2031/v7/) (`v7/`): teach a small helper one routine that works every morning.
 - **Lost property**
+  - Version 5, [What the notice says](https://librenda.github.io/lost-property-2031/lost-property/5/) (`lost-property/5/`): write the found notice, and decide what to keep back so that only the owner can prove it's theirs.
   - Version 4, [What only the owner knows](https://librenda.github.io/lost-property-2031/lost-property/4/) (`lost-property/4/`): tell who's honest by asking what only the owner could know.
   - Version 3, [A week at the found shelf](https://librenda.github.io/lost-property-2031/v2/e2/) (`v2/e2/`): run the window for a week, spot the chancers, and give away what nobody comes for.
   - Version 2, [The found shelf](https://librenda.github.io/lost-property-2031/v2/) (`v2/`): realistic objects you can turn around and try.
@@ -28,6 +29,8 @@ There's something new every day: a new game, a better version of an older one, o
 - **The mending table**
   - Version 2, [Six Saturdays](https://librenda.github.io/lost-property-2031/mending-table/2/) (`mending-table/2/`): mend things for people, or show them how so that they can help the next ones.
   - Version 1, [The mending table](https://librenda.github.io/lost-property-2031/v5/) (`v5/`): open up broken things, find the fault and mend it.
+- **Nothing ever changes here**
+  - Version 1, [Nothing ever changes here](https://librenda.github.io/lost-property-2031/v11/) (`v11/`): let the years go by in one kitchen, and find what's different.
 - **Warm air**
   - Version 1, [Warm air](https://librenda.github.io/lost-property-2031/v10/) (`v10/`): fly the post on a wing with no motor, by finding where the air goes up.
 - **One long table**
@@ -89,6 +92,20 @@ If you want the whole site as it was, each version has its own entry in the [his
 - Touch a gold dot to see if power gets that far. The fault is between the last dot that lights and the first that doesn't.
 - Tap a part to look underneath, then clean it, solder it or swap it. Put the lid back and try it.
 - "Mend something real" gives you a short list of things to try on something of your own.
+
+## How to play nothing ever changes here
+
+- Have a good look at the kitchen, then let a year go by.
+- Tap whatever's different. The cat, the fruit and the mugs move about every day, so they don't count.
+- You can look back at last year three times. A hint tells you roughly where, and a second one shows you.
+- There's one last question at the end.
+
+## How to play what the notice says
+
+- Somebody's handed in a lost thing. Choose what to write on the notice and what to keep back.
+- Everybody it could belong to will come, and so will a few people who've only read the notice.
+- Tap somebody and ask about what you kept back. You only have five or six questions for the whole queue.
+- Give it to whoever you think it belongs to. Six days, three things a day.
 
 ## How to play warm air
 

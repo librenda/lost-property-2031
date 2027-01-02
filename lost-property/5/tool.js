@@ -1,0 +1,15 @@
+'use strict';
+// For something you've really found. Everything stays on this page.
+function drawTool(box, el, done) {
+  const D = [1, 2, 3, 4].map(() => ({t: '', k: false})), h = (t, c, x) => el(t, c, x); let what = '', where = '', how = ''; box.replaceChildren();
+  box.append(h('h2', '', 'Found something real?'), h('p', '', 'Describe it here, and this page writes the notice. It keeps back the detail you’ll ask about. Nothing you type leaves your device.'));
+  const field = (label, ph, f) => { const l = h('label', '', label), i = h('input'); i.type = 'text'; i.placeholder = ph; i.oninput = () => { f(i.value.trim()); out(); }; l.append(i); box.append(l); return i; };
+  field('What is it?', 'for example, a blue umbrella', v => what = v); field('Where and when did you find it?', 'for example, by the school gate on Friday', v => where = v);
+  box.append(h('p', 'left', 'What else did you notice? Keep back the one that hardly anybody else’s would have.'));
+  D.forEach((d, i) => { const r = h('div', 'det'), q = h('input'), s = h('div', 'sw'), a = h('button', '', 'Write it'), b = h('button', '', 'Keep it back'); q.type = 'text'; q.placeholder = ['a wooden handle', 'a sticker inside', 'one bent spoke', 'anything else'][i]; q.setAttribute('aria-label', `Detail ${i + 1}`); if (i === 1) d.k = true; const look = () => { a.setAttribute('aria-pressed', !d.k); b.setAttribute('aria-pressed', d.k); }; a.type = b.type = 'button'; a.onclick = () => { d.k = false; look(); out(); }; b.onclick = () => { d.k = true; look(); out(); }; q.oninput = () => { d.t = q.value.trim(); out(); }; look(); s.append(a, b); r.append(q, s); box.append(r); });
+  field('How can they reach you?', 'for example, ask at the front desk', v => how = v); const o = h('div'), note = h('p', 'know'), row = h('div', 'row'), cp = h('button', 'main', 'Copy the notice'), bk = h('button', 'plain', 'Back to the game'); o.id = 'out'; cp.type = bk.type = 'button'; row.append(cp, bk);
+  box.append(h('h3', '', 'Your notice'), o, note, row, h('p', '', 'If there’s a name, an address or a card number on it, leave that off the notice. If it’s worth a lot, hand it to somebody official and say so on the notice instead.'));
+  const text = () => `FOUND: ${what || '…'}${where ? `\nWhere: ${where}` : ''}${D.filter(d => d.t && !d.k).map(d => `\nIt has ${d.t}`.replace(/It has (it|there)/i, '$1')).join('')}\nIf it’s yours, tell me one more thing about it.${how ? `\n${how[0].toUpperCase() + how.slice(1)}` : ''}`;
+  function out() { o.textContent = text(); const k = D.filter(d => d.t && d.k); note.textContent = k.length ? `Ask them about: ${k.map(d => d.t).join(', ')}. Don’t say it first.` : 'You haven’t kept anything back yet, so you won’t be able to tell whose it is.'; }
+  cp.onclick = async () => { try { await navigator.clipboard.writeText(text()); cp.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents(o); getSelection().removeAllRanges(); getSelection().addRange(r); cp.textContent = 'Selected. Now copy it'; } }; bk.onclick = done; out();
+}
